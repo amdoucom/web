@@ -2,16 +2,14 @@ const DEFAULT_TO = 'ykltinazhang@zohomail.cn';
 const DEFAULT_FROM = 'onboarding@resend.dev';
 const MAX_FIELD_LENGTH = 500;
 const MIN_ELAPSED_MS = 2000;
+const MAX_ATTACHMENTS = 50;
+const MAX_ATTACHMENT_BYTES = 6 * 1024 * 1024;
 
 const LIMITS = {
   name: 100,
   company: 150,
   customer_phone: 50,
-  customer_email: 150,
   country: 80,
-  equipment_brand: 100,
-  equipment_model: 100,
-  oem_part: 100,
   model: 150,
   quantity: 20,
   note: 2000
@@ -30,22 +28,34 @@ function clean(value, key) {
   return String(value).trim().slice(0, limit);
 }
 
-function isEmail(value) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+function buildAttachments(raw) {
+  if (!Array.isArray(raw) || raw.length === 0) return [];
+  const list = [];
+  let totalBytes = 0;
+  for (const item of raw.slice(0, MAX_ATTACHMENTS)) {
+    if (!item || typeof item.content !== 'string') continue;
+    const content = item.content.replace(/\s+/g, '');
+    if (!content || !/^[A-Za-z0-9+/]+={0,2}$/.test(content)) continue;
+    totalBytes += Math.floor((content.length * 3) / 4);
+    if (totalBytes > MAX_ATTACHMENT_BYTES) return null;
+    const filename = String(item.filename || 'photo.jpg')
+      .replace(/[\\/:*?"<>|]/g, '_')
+      .trim()
+      .slice(0, 120) || 'photo.jpg';
+    list.push({ filename, content });
+  }
+  return list;
 }
 
-function buildBody(fields) {
+function buildBody(fields, photoCount) {
   return [
     '姓名 / Name: ' + (fields.name || '未填写'),
     '公司 / Company: ' + (fields.company || '未填写'),
-    '客户联系电话 / Contact number: ' + fields.customer_phone,
-    '客户邮箱 / Customer email: ' + fields.customer_email,
+    '联系电话 / Contact number: ' + (fields.customer_phone || '未填写'),
     '国家地区 / Country: ' + (fields.country || '未填写'),
-    '设备品牌 / Equipment brand: ' + (fields.equipment_brand || '未填写'),
-    '设备型号 / Equipment model: ' + (fields.equipment_model || '未填写'),
-    'OEM 配件编号 / OEM part: ' + (fields.oem_part || '未填写'),
-    '产品型号需求 / Product model: ' + (fields.model || '未填写'),
-    '采购数量 / Quantity: ' + (fields.quantity || '未填写'),
+    '产品型号需求 / Product model: ' + fields.model,
+    '采购数量 / Quantity: ' + fields.quantity,
+    '产品图片 / Photos: ' + (photoCount ? photoCount + ' 张（见附件）' : '无'),
     '备注 / Notes: ' + (fields.note || '无')
   ].join('\n');
 }
@@ -71,14 +81,26 @@ export async function onRequestPost({ request, env }) {
     fields[key] = clean(payload[key], key);
   }
 
-  if (!fields.name || !fields.customer_phone || !fields.customer_email) {
+  if (!fields.model || !fields.quantity) {
     return json({ ok: false, error: 'missing_required_fields' }, 400);
   }
-  if (!isEmail(fields.customer_email)) {
-    return json({ ok: false, error: 'invalid_email' }, 400);
+
+  const attachments = buildAttachments(payload.attachments);
+  if (!attachments) {
+    return json({ ok: false, error: 'attachments_too_large' }, 400);
   }
   if (!env.RESEND_API_KEY) {
     return json({ ok: false, error: 'email_service_not_configured' }, 503);
+  }
+
+  const message = {
+    from: env.QUOTE_FROM || DEFAULT_FROM,
+    to: [env.QUOTE_TO || DEFAULT_TO],
+    subject: '液压产品报价需求 / Quote request - ' + (fields.name || fields.model),
+    text: buildBody(fields, attachments.length)
+  };
+  if (attachments.length) {
+    message.attachments = attachments;
   }
 
   let response;
@@ -89,13 +111,7 @@ export async function onRequestPost({ request, env }) {
         authorization: 'Bearer ' + env.RESEND_API_KEY,
         'content-type': 'application/json'
       },
-      body: JSON.stringify({
-        from: env.QUOTE_FROM || DEFAULT_FROM,
-        to: [env.QUOTE_TO || DEFAULT_TO],
-        reply_to: fields.customer_email,
-        subject: '液压产品报价需求 / Quote request - ' + fields.name,
-        text: buildBody(fields)
-      })
+      body: JSON.stringify(message)
     });
   } catch (error) {
     return json({ ok: false, error: 'email_service_unreachable' }, 502);

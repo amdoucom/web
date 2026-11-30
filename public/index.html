@@ -121,6 +121,9 @@
     input[type="file"] { padding: 9px; font-size: 13px; }
     textarea { min-height: 100px; resize: vertical; }
     .hint { color: var(--muted); font-size: 12px; }
+    .file-input { width: 100%; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; background: #fff; font-size: 13px; color: var(--muted); }
+    .photo-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .photo-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .quote-actions { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
     .quote-actions .button { min-width: 150px; }
@@ -242,21 +245,23 @@
         <div class="quote-intro">
           <p class="eyebrow">Quote Request</p>
           <h2>Submit a Quote Request</h2>
-          <p>Share your equipment and product details so sales can confirm the model, quantity and price.</p>
-          <div class="reply-note">Submitting sends your request straight to our sales inbox at ykltinazhang@zohomail.cn, no email app required. If automatic sending is unavailable, a prepared email draft opens instead so you can send it manually. Product photos can be <a href="https://wa.me/8618673160716" target="_blank" rel="noopener">sent directly through WhatsApp</a>.</div>
+          <p>Share your product requirement, quantity and reference photos so sales can confirm the model and price.</p>
+          <div class="reply-note">Submitting sends your request straight to our sales inbox at ykltinazhang@zohomail.cn, no email app required. You can attach up to 50 product photos, which are compressed automatically before sending. If automatic sending is unavailable, a prepared email draft opens instead.</div>
         </div>
         <form id="quote-form">
-          <div class="field"><label for="name">Your name *</label><input id="name" name="name" required autocomplete="name" placeholder="Enter your name"></div>
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Enter your name"></div>
           <div class="field"><label for="company">Company name</label><input id="company" name="company" autocomplete="organization" placeholder="Enter your company"></div>
-          <div class="field"><label for="customer-phone">Your contact number *</label><input id="customer-phone" name="customer_phone" type="tel" required autocomplete="tel" placeholder="Phone or WhatsApp number"></div>
-          <div class="field"><label for="customer-email">Your email *</label><input id="customer-email" name="customer_email" type="email" required autocomplete="email" placeholder="Email for receiving the quotation"></div>
-          <div class="field"><label for="model">Product model / requirement</label><input id="model" name="model" placeholder="e.g. gear pump model or equipment model (optional)"></div>
-          <div class="field"><label for="country">Country / Region</label><input id="country" name="country" placeholder="e.g. China, USA, Indonesia (optional)"></div>
-          <div class="field"><label for="equipment-brand">Equipment brand</label><input id="equipment-brand" name="equipment_brand" placeholder="e.g. excavator brand or forklift brand (optional)"></div>
-          <div class="field"><label for="equipment-model">Equipment model</label><input id="equipment-model" name="equipment_model" placeholder="e.g. equipment model number (optional)"></div>
-          <div class="field"><label for="oem-part">OEM part number</label><input id="oem-part" name="oem_part" placeholder="e.g. original equipment manufacturer part number (optional)"></div>
-          <div class="field"><label for="quantity">Purchase quantity</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter quantity"></div>
-          <div class="field full"><label for="note">Additional notes</label><textarea id="note" name="note" placeholder="Quantity, operating conditions or other requirements"></textarea></div>
+          <div class="field"><label for="customer-phone">Your contact number</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="Phone or WhatsApp number"></div>
+          <div class="field"><label for="country">Country / Region</label><input id="country" name="country" placeholder="e.g. China, USA, Indonesia"></div>
+          <div class="field"><label for="model">Product model / requirement *</label><input id="model" name="model" required placeholder="e.g. gear pump model or what you need"></div>
+          <div class="field"><label for="quantity">Purchase quantity *</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter quantity"></div>
+          <div class="field full">
+            <label for="photos">Product photos (up to 50)</label>
+            <input class="file-input" id="photos" name="photos" type="file" accept="image/*" multiple>
+            <p class="hint" id="photos-hint">No images selected. Photos are resized automatically before sending.</p>
+            <div class="photo-preview" id="photo-preview"></div>
+          </div>
+          <div class="field full"><label for="note">Additional notes</label><textarea id="note" name="note" placeholder="Operating conditions or other requirements"></textarea></div>
           <div class="hp-field" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="quote-actions"><button class="button" type="submit">Send Quote Request</button></div>
           <p id="form-message" role="status" aria-live="polite"></p>
@@ -270,6 +275,79 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     const formLoadedAt = Date.now();
+    const MAX_PHOTOS = 50;
+    const MAX_TOTAL_BYTES = 4 * 1024 * 1024;
+    const photoInput = document.getElementById('photos');
+    const photoHint = document.getElementById('photos-hint');
+    const photoPreview = document.getElementById('photo-preview');
+
+    photoInput.addEventListener('change', function () {
+      const files = Array.prototype.slice.call(photoInput.files);
+      const shown = files.slice(0, MAX_PHOTOS);
+      const totalBytes = files.reduce(function (sum, file) { return sum + file.size; }, 0);
+      photoPreview.innerHTML = '';
+      shown.slice(0, 8).forEach(function (file) {
+        const img = document.createElement('img');
+        img.src = URL.createObjectURL(file);
+        img.alt = file.name;
+        photoPreview.appendChild(img);
+      });
+      if (!files.length) {
+        photoHint.textContent = 'No images selected. Photos are resized automatically before sending.';
+        return;
+      }
+      photoHint.textContent = shown.length + ' image(s) selected · ' + (totalBytes / 1048576).toFixed(1) + ' MB'
+        + (files.length > MAX_PHOTOS ? ' · only the first ' + MAX_PHOTOS + ' will be sent' : '');
+    });
+
+    function compressPhoto(file) {
+      return new Promise(function (resolve) {
+        const reader = new FileReader();
+        reader.onload = function () {
+          const img = new Image();
+          img.onload = function () {
+            const maxSide = 1600;
+            let width = img.naturalWidth;
+            let height = img.naturalHeight;
+            if (width > maxSide || height > maxSide) {
+              const scale = Math.min(maxSide / width, maxSide / height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const context = canvas.getContext('2d');
+            context.fillStyle = '#fff';
+            context.fillRect(0, 0, width, height);
+            context.drawImage(img, 0, 0, width, height);
+            resolve({
+              filename: file.name.replace(/\.[^.]+$/, '') + '.jpg',
+              content: canvas.toDataURL('image/jpeg', 0.8).split(',')[1]
+            });
+          };
+          img.onerror = function () { resolve(null); };
+          img.src = reader.result;
+        };
+        reader.onerror = function () { resolve(null); };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function preparePhotos(status) {
+      const files = Array.prototype.slice.call(photoInput.files).slice(0, MAX_PHOTOS);
+      const result = [];
+      let totalBytes = 0;
+      for (let index = 0; index < files.length; index++) {
+        status.textContent = 'Preparing photos ' + (index + 1) + ' / ' + files.length + '…';
+        const item = await compressPhoto(files[index]);
+        if (!item) continue;
+        totalBytes += Math.floor(item.content.length * 0.75);
+        if (totalBytes > MAX_TOTAL_BYTES) return null;
+        result.push(item);
+      }
+      return result;
+    }
     const quoteEmail = 'ykltinazhang@zohomail.cn';
     const navToggle = document.querySelector('.nav-toggle');
     const siteNav = document.getElementById('site-nav');
@@ -293,9 +371,19 @@
 
       const payload = {};
       form.forEach(function (value, key) { payload[key] = value; });
+      delete payload.photos;
       payload.elapsed_ms = Date.now() - formLoadedAt;
 
       submitButton.disabled = true;
+      status.textContent = 'Sending your request…';
+
+      const attachments = await preparePhotos(status);
+      if (!attachments) {
+        status.textContent = 'The selected photos are too large. Please remove some images and try again.';
+        submitButton.disabled = false;
+        return;
+      }
+      payload.attachments = attachments;
       status.textContent = 'Sending your request…';
       try {
         const response = await fetch('/api/quote', {
@@ -317,22 +405,20 @@
       }
 
       const name = (payload.name || '').toString().trim();
-      const subject = 'Hydraulic product quote request - ' + name;
+      const subject = 'Hydraulic product quote request - ' + (name || payload.model || 'website visitor');
       const body = [
-        'Name: ' + (payload.name || ''),
+        'Name: ' + (payload.name || 'Not provided'),
         'Company: ' + (payload.company || 'Not provided'),
-        'Contact number: ' + (payload.customer_phone || ''),
-        'Customer email: ' + (payload.customer_email || ''),
+        'Contact number: ' + (payload.customer_phone || 'Not provided'),
         'Country / Region: ' + (payload.country || 'Not provided'),
-        'Equipment brand: ' + (payload.equipment_brand || 'Not provided'),
-        'Equipment model: ' + (payload.equipment_model || 'Not provided'),
-        'OEM part number: ' + (payload.oem_part || 'Not provided'),
-        'Product model / requirement: ' + (payload.model || 'Not provided'),
-        'Purchase quantity: ' + (payload.quantity || 'Not provided'),
-        'Additional notes: ' + (payload.note || 'None')
+        'Product model / requirement: ' + (payload.model || ''),
+        'Purchase quantity: ' + (payload.quantity || ''),
+        'Additional notes: ' + (payload.note || 'None'),
+        payload.attachments.length ? 'Product photos: ' + payload.attachments.length + ' selected, sent separately via WhatsApp.'
+          : 'Product photos: none'
       ].join('\n');
       const mailto = 'mailto:' + quoteEmail + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-      status.textContent = 'Automatic sending is unavailable right now, so a prepared email draft has been opened instead. Review it and press Send.';
+      status.textContent = 'Automatic sending is unavailable right now, so a prepared email draft has been opened instead. Please review it and press Send; if you selected photos, send them through WhatsApp.';
       window.location.href = mailto;
     });
   </script>
