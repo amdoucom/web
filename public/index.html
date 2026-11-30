@@ -120,10 +120,12 @@
     label { font-size: 13px; font-weight: 600; }
     input, textarea { width: 100%; padding: 11px 12px; border: 1px solid #d9d5d2; border-radius: 2px; background: #fff; outline: none; }
     input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 2px rgba(169,35,43,.08); }
-    input[type="file"] { padding: 9px; font-size: 13px; }
     textarea { min-height: 100px; resize: vertical; }
     .hint { color: var(--muted); font-size: 12px; }
-    .file-input { width: 100%; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; background: #fff; font-size: 13px; color: var(--muted); }
+    .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .file-picker { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 40px; padding: 0 20px; border: 1px solid var(--red); border-radius: 3px; color: var(--red); background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s; }
+    .file-picker:hover { color: #fff; background: var(--red); }
+    .field-label { font-size: 13px; font-weight: 600; }
     .photo-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .photo-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -256,7 +258,7 @@
           <p class="eyebrow">Quote Request</p>
           <h2>Submit a Quote Request</h2>
           <p>Share your product requirement, quantity and reference photos so sales can confirm the model and price.</p>
-          <div class="reply-note">Submitting sends your request straight to our sales inbox at ykltinazhang@zohomail.cn, no email app required. You can attach up to 50 product photos, which are compressed automatically before sending. If automatic sending is unavailable, a prepared email draft opens instead.</div>
+          <div class="reply-note">Submitting sends your request straight to our sales inbox at ykltinazhang@zohomail.cn, no email app required. You can attach up to 20 product photos, which are compressed automatically before sending. If automatic sending is unavailable, a prepared email draft opens instead.</div>
         </div>
         <form id="quote-form">
           <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Enter your name"></div>
@@ -266,7 +268,8 @@
           <div class="field"><label for="model">Product model / requirement *</label><input id="model" name="model" required placeholder="e.g. gear pump model or what you need"></div>
           <div class="field"><label for="quantity">Purchase quantity *</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter quantity"></div>
           <div class="field full">
-            <label for="photos">Product photos (up to 50)</label>
+            <span class="field-label">Product photos (up to 20)</span>
+            <label class="file-picker" for="photos">Choose photos</label>
             <input class="file-input" id="photos" name="photos" type="file" accept="image/*" multiple>
             <p class="hint" id="photos-hint">No images selected. Photos are resized automatically before sending.</p>
             <div class="photo-preview" id="photo-preview"></div>
@@ -285,7 +288,7 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     const formLoadedAt = Date.now();
-    const MAX_PHOTOS = 50;
+    const MAX_PHOTOS = 20;
     const MAX_TOTAL_BYTES = 4 * 1024 * 1024;
     const photoInput = document.getElementById('photos');
     const photoHint = document.getElementById('photos-hint');

@@ -120,10 +120,12 @@
     label { font-size: 13px; font-weight: 600; }
     input, textarea { width: 100%; padding: 11px 12px; border: 1px solid #d9d5d2; border-radius: 2px; background: #fff; outline: none; }
     input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 2px rgba(169,35,43,.08); }
-    input[type="file"] { padding: 9px; font-size: 13px; }
     textarea { min-height: 100px; resize: vertical; }
     .hint { color: var(--muted); font-size: 12px; }
-    .file-input { width: 100%; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 10px; background: #fff; font-size: 13px; color: var(--muted); }
+    .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+    .file-picker { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 40px; padding: 0 20px; border: 1px solid var(--red); border-radius: 3px; color: var(--red); background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s; }
+    .file-picker:hover { color: #fff; background: var(--red); }
+    .field-label { font-size: 13px; font-weight: 600; }
     .photo-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .photo-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
@@ -258,7 +260,7 @@
           <p class="eyebrow">在线报价</p>
           <h2>提交报价需求</h2>
           <p>请填写产品需求、数量和参考图片，销售可据此确认型号与报价。</p>
-          <div class="reply-note">提交后需求会直接发送到销售邮箱 ykltinazhang@zohomail.cn，无需配置本地邮件应用。可上传最多 50 张产品图片，系统会自动压缩后随邮件发送。若自动发送暂时不可用，会改为打开已填好的邮件草稿供您手动发送。</div>
+          <div class="reply-note">提交后需求会直接发送到销售邮箱 ykltinazhang@zohomail.cn，无需配置本地邮件应用。可上传最多 20 张产品图片，系统会自动压缩后随邮件发送。若自动发送暂时不可用，会改为打开已填好的邮件草稿供您手动发送。</div>
         </div>
         <form id="quote-form">
           <div class="field"><label for="name">姓名</label><input id="name" name="name" autocomplete="name" placeholder="请输入您的姓名"></div>
@@ -268,7 +270,8 @@
           <div class="field"><label for="model">产品型号 / 需求 *</label><input id="model" name="model" required placeholder="例如：齿轮泵型号或所需产品"></div>
           <div class="field"><label for="quantity">采购数量 *</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="请输入采购数量"></div>
           <div class="field full">
-            <label for="photos">产品图片（最多 50 张）</label>
+            <span class="field-label">产品图片（最多 20 张）</span>
+            <label class="file-picker" for="photos">选择图片</label>
             <input class="file-input" id="photos" name="photos" type="file" accept="image/*" multiple>
             <p class="hint" id="photos-hint">尚未选择图片，发送前会自动压缩。</p>
             <div class="photo-preview" id="photo-preview"></div>
@@ -287,7 +290,7 @@
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
     const formLoadedAt = Date.now();
-    const MAX_PHOTOS = 50;
+    const MAX_PHOTOS = 20;
     const MAX_TOTAL_BYTES = 4 * 1024 * 1024;
     const photoInput = document.getElementById('photos');
     const photoHint = document.getElementById('photos-hint');

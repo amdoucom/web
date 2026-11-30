@@ -2,7 +2,7 @@ const DEFAULT_TO = 'ykltinazhang@zohomail.cn';
 const DEFAULT_FROM = 'onboarding@resend.dev';
 const MAX_FIELD_LENGTH = 500;
 const MIN_ELAPSED_MS = 2000;
-const MAX_ATTACHMENTS = 50;
+const MAX_ATTACHMENTS = 20;
 const MAX_ATTACHMENT_BYTES = 6 * 1024 * 1024;
 
 const LIMITS = {
