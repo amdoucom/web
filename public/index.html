@@ -104,9 +104,10 @@
     .contact-actions .button { min-height: 40px; padding: 0 14px; font-size: 13px; }
     .brands { background: var(--soft); }
     .brand-list { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
-    .brand-list span, .brand-item { min-width: 145px; padding: 17px 20px; border: 1px solid var(--line); background: #fff; text-align: center; font-weight: 600; }
-    .brand-item { display: flex; align-items: center; justify-content: center; min-width: 170px; height: 86px; padding: 16px 22px; }
-    .brand-item img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .brand-list > span, .brand-item { min-width: 145px; padding: 17px 20px; border: 1px solid var(--line); background: #fff; text-align: center; font-weight: 600; }
+    .brand-item { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 170px; height: 86px; padding: 16px 22px; }
+    .brand-item img { display: block; max-width: 130px; max-height: 100%; object-fit: contain; }
+    .brand-item span { font-size: 13px; font-weight: 600; white-space: nowrap; }
     .quote { background: #fff; }
     .quote-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
     .quote-intro { padding-top: 8px; }
@@ -168,8 +169,10 @@
       .product-card img { height: 72px; }
       .product-card span { font-size: 12px; padding: 6px 4px; }
       .brand-list { gap: 8px; }
-      .brand-list span, .brand-item { min-width: calc(50% - 8px); padding: 13px 8px; font-size: 13px; }
-      .brand-item { height: 70px; padding: 10px 12px; }
+      .brand-list > span, .brand-item { min-width: calc(50% - 8px); padding: 13px 8px; font-size: 13px; }
+      .brand-item { height: 70px; padding: 10px 12px; gap: 6px; }
+      .brand-item img { max-width: 60px; }
+      .brand-item span { font-size: 12px; }
       form { grid-template-columns: 1fr; padding: 19px; }
       .field.full, .quote-actions, #form-message { grid-column: auto; }
       .quote-actions .button { width: 100%; }
@@ -244,10 +247,10 @@
         <div class="section-heading"><h2>Partner Brands</h2><p>Please confirm brand authorization and availability with sales</p></div>
         <div class="brand-list">
           <div class="brand-item"><img src="brand-changyuan.jpg" alt="Hefei Changyuan HCHC hydraulic" width="536" height="286" loading="lazy"></div>
-          <div class="brand-item"><img src="brand-wany.jpg" alt="Hefei Wanye WANY hydraulic" width="411" height="187" loading="lazy"></div>
+          <div class="brand-item"><img src="brand-wany.jpg" alt="Hefei Wanye WANY hydraulic" width="411" height="187" loading="lazy"><span>Hefei Wanye</span></div>
           <span>Hefei Weiye (合肥为液)</span>
           <span>Hefei Yuanye (合肥源液)</span>
-          <div class="brand-item"><img src="brand-dali.jpg" alt="Zhenjiang Dali Motor" width="355" height="202" loading="lazy"></div>
+          <div class="brand-item"><img src="brand-dali.jpg" alt="Zhenjiang Dali" width="783" height="582" loading="lazy"><span>Zhenjiang Dali</span></div>
         </div>
       </div>
     </section>
