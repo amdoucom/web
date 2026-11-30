@@ -121,6 +121,7 @@
     input[type="file"] { padding: 9px; font-size: 13px; }
     textarea { min-height: 100px; resize: vertical; }
     .hint { color: var(--muted); font-size: 12px; }
+    .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .quote-actions { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
     .quote-actions .button { min-width: 150px; }
     #form-message { grid-column: 1 / -1; min-height: 24px; margin: 0; color: var(--red-dark); font-size: 13px; }
@@ -260,6 +261,7 @@
           <div class="field"><label for="oem-part">OEM 配件编号</label><input id="oem-part" name="oem_part" placeholder="例如：原厂配件编号（可选）"></div>
           <div class="field"><label for="quantity">采购数量</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" placeholder="请输入采购数量"></div>
           <div class="field full"><label for="note">备注信息</label><textarea id="note" name="note" placeholder="数量、设备工况或其他要求"></textarea></div>
+          <div class="hp-field" aria-hidden="true"><label for="website">网站</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="quote-actions"><button class="button" type="submit">提交报价需求</button></div>
           <p id="form-message" role="status" aria-live="polite"></p>
         </form>
@@ -271,6 +273,7 @@
   <a class="button mobile-contact" href="tel:18673160716">直接拨打销售</a>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+    const formLoadedAt = Date.now();
     const quoteEmail = 'ykltinazhang@zohomail.cn';
     const navToggle = document.querySelector('.nav-toggle');
     const siteNav = document.getElementById('site-nav');
@@ -294,6 +297,7 @@
 
       const payload = {};
       form.forEach(function (value, key) { payload[key] = value; });
+      payload.elapsed_ms = Date.now() - formLoadedAt;
 
       submitButton.disabled = true;
       status.textContent = '正在发送您的需求…';

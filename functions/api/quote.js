@@ -1,6 +1,7 @@
 const DEFAULT_TO = 'ykltinazhang@zohomail.cn';
 const DEFAULT_FROM = 'onboarding@resend.dev';
 const MAX_FIELD_LENGTH = 500;
+const MIN_ELAPSED_MS = 2000;
 
 const LIMITS = {
   name: 100,
@@ -55,6 +56,14 @@ export async function onRequestPost({ request, env }) {
     payload = await request.json();
   } catch (error) {
     return json({ ok: false, error: 'invalid_json' }, 400);
+  }
+
+  // 反爬：蜜罐字段被填写，或提交速度快于真人填写下限，一律视为机器人
+  if (payload.website) {
+    return json({ ok: false, error: 'rejected' }, 400);
+  }
+  if (!(Number(payload.elapsed_ms) >= MIN_ELAPSED_MS)) {
+    return json({ ok: false, error: 'rejected' }, 400);
   }
 
   const fields = {};
