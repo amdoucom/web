@@ -104,7 +104,9 @@
     .whatsapp-button:hover { border-color: #167642; background: #167642; }
     .brands { background: var(--soft); }
     .brand-list { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 12px; }
-    .brand-list span { min-width: 145px; padding: 17px 20px; border: 1px solid var(--line); background: #fff; text-align: center; font-weight: 600; }
+    .brand-list span, .brand-item { min-width: 145px; padding: 17px 20px; border: 1px solid var(--line); background: #fff; text-align: center; font-weight: 600; }
+    .brand-item { display: flex; align-items: center; justify-content: center; min-width: 170px; height: 86px; padding: 16px 22px; }
+    .brand-item img { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
     .quote { background: #fff; }
     .quote-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
     .quote-intro { padding-top: 8px; }
@@ -166,7 +168,8 @@
       .product-card img { height: 72px; }
       .product-card span { font-size: 12px; padding: 6px 4px; }
       .brand-list { gap: 8px; }
-      .brand-list span { min-width: calc(50% - 8px); padding: 13px 8px; font-size: 13px; }
+      .brand-list span, .brand-item { min-width: calc(50% - 8px); padding: 13px 8px; font-size: 13px; }
+      .brand-item { height: 70px; padding: 10px 12px; }
       form { grid-template-columns: 1fr; padding: 19px; }
       .field.full, .quote-actions, #form-message { grid-column: auto; }
       .quote-actions .button { width: 100%; }
@@ -239,7 +242,11 @@
       <div class="wrap">
         <div class="section-heading"><h2>合作品牌</h2><p>品牌名称请以实际授权及销售资料为准</p></div>
         <div class="brand-list">
-          <span>合肥长源</span><span>合肥皖液</span><span>合肥为液</span><span>合肥源液</span><span>镇江大力</span>
+          <div class="brand-item"><img src="brand-changyuan.jpg" alt="合肥长源 HCHC 长源液压" width="536" height="286" loading="lazy"></div>
+          <div class="brand-item"><img src="brand-wany.jpg" alt="合肥皖液 WANY" width="411" height="187" loading="lazy"></div>
+          <span>合肥为液</span>
+          <span>合肥源液</span>
+          <div class="brand-item"><img src="brand-dali.jpg" alt="镇江大力马达" width="355" height="202" loading="lazy"></div>
         </div>
       </div>
     </section>
