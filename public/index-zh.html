@@ -316,6 +316,7 @@
     });
 
     function renderPhotos() {
+      photoPreview.querySelectorAll('img').forEach(function (img) { URL.revokeObjectURL(img.src); });
       photoPreview.innerHTML = '';
       selectedPhotos.forEach(function (file, index) {
         const box = document.createElement('div');
