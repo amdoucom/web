@@ -112,19 +112,43 @@
 
 ## 6. 建议后续优先级
 
+### 域名与搜索收录
+
+当前站点跑在 Cloudflare 公共子域名 `web.amdoucom.workers.dev` 上，不归自己所有、与海量站点共享域名信誉，很难在商业词上有排名。要真正做搜索流量，必须先换自有域名。
+
+换域名后需要同步替换的位置（全部是硬编码）：
+
+1. 两个页面的 `canonical`
+2. `hreflang` 三条（`en` / `zh-CN` / `x-default`）
+3. `og:url`、`og:image`、`twitter:image`
+4. 两页内 JSON-LD 里的 `@id`、`url`、`image`
+5. `public/sitemap.xml` 的两个 `<loc>`
+6. `public/robots.txt` 的 Sitemap 行
+7. 建议在 `src/worker.js` 里对旧 `workers.dev` 域名做 301 跳转到新域名
+
+换域名之后再去提交收录：Google Search Console、Bing Webmaster Tools、百度搜索资源平台，各自验证域名并提交 sitemap。国内客户还需配合备案 + 国内 CDN，否则访问速度与百度收录都会受限。
+
 ### 高优先级
 
-- 用客户提供的真实产品照片替换当前 AI 生成的产品示意图；
+- 用客户提供的真实产品照片替换首屏 `hero-hydraulic.jpg`（当前仍是 AI 合成图，产品卡片已是实拍）；
 - 确认 WhatsApp 号码已注册并可正常接收消息；
-- 确认站点最终域名。当前 `canonical` / `og:url` / `og:image` 按 `https://web.amdoucom.workers.dev` 填写，若换自定义域名需全局替换。
+- 确认站点最终域名（见上一节）。
 
 ### 中优先级
 
-- 优化联系区域的按钮层级：WhatsApp 和电话作为即时联系主入口，邮箱作为次级入口；
-- 合作品牌区目前是文字方块，正式使用品牌 Logo 前先确认授权；
+- 增加产品详情页（齿轮泵 / 多路阀 / 液压马达 各一页），只有 2 个页面时长尾词几乎没有入口；
 - 向销售确认正式英文公司名。当前暂用：`Changsha Yake Li Hydraulic Equipment Co., Ltd.`；
 - 确认默认入口是否继续使用英文 `index.html`，还是改为中文优先；
 - 接入 Cloudflare Web Analytics：需在 Cloudflare 控制台开启并拿到 beacon token，再插入统计脚本。
+
+### 已完成的站内 SEO
+
+- `title` / `description` 已带地域（长沙）与品类（齿轮泵 / 多路阀 / 液压马达）关键词；
+- H1 与首屏正文包含品类词与代理品牌；
+- 产品图 `alt` 已带品牌与型号线索；
+- 已加 JSON-LD：`Organization`（含电话、邮箱、所在地）、`WebSite`、`ItemList` 内含 3 个 `Product`；
+- 已有 `canonical`、`hreflang`、Open Graph、`robots.txt`、`sitemap.xml`。
+
 
 ### 后端能力
 
