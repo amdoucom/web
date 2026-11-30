@@ -128,7 +128,10 @@
     .file-picker:hover { color: #fff; background: var(--red); }
     .field-label { font-size: 13px; font-weight: 600; }
     .photo-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .photo-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+    .photo-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+    .photo-item { position: relative; }
+    .photo-remove { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: #666; font-size: 13px; line-height: 1; cursor: pointer; transition: .15s; }
+    .photo-remove:hover { color: #fff; background: var(--red); border-color: var(--red); }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     .quote-actions { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
     .quote-actions .button { min-width: 150px; }
@@ -272,9 +275,9 @@
           <div class="field"><label for="quantity">采购数量 *</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="请输入采购数量"></div>
           <div class="field full">
             <span class="field-label">产品图片（最多 20 张）</span>
-            <label class="file-picker" for="photos">选择图片</label>
+            <label class="file-picker" for="photos">添加图片</label>
             <input class="file-input" id="photos" name="photos" type="file" accept="image/*" multiple>
-            <p class="hint" id="photos-hint">尚未选择图片，发送前会自动压缩。</p>
+            <p class="hint" id="photos-hint">尚未选择图片，可多次点击「添加图片」继续添加，发送前会自动压缩。</p>
             <div class="photo-preview" id="photo-preview"></div>
           </div>
           <div class="field full"><label for="note">备注信息</label><textarea id="note" name="note" placeholder="设备工况或其他要求"></textarea></div>
@@ -297,24 +300,50 @@
     const photoHint = document.getElementById('photos-hint');
     const photoPreview = document.getElementById('photo-preview');
 
+    let selectedPhotos = [];
+
     photoInput.addEventListener('change', function () {
-      const files = Array.prototype.slice.call(photoInput.files);
-      const shown = files.slice(0, MAX_PHOTOS);
-      const totalBytes = files.reduce(function (sum, file) { return sum + file.size; }, 0);
+      Array.prototype.slice.call(photoInput.files).forEach(function (file) {
+        if (selectedPhotos.length >= MAX_PHOTOS) return;
+        if (!file.type || file.type.indexOf('image/') !== 0) return;
+        const duplicated = selectedPhotos.some(function (item) {
+          return item.name === file.name && item.size === file.size && item.lastModified === file.lastModified;
+        });
+        if (!duplicated) selectedPhotos.push(file);
+      });
+      photoInput.value = '';
+      renderPhotos();
+    });
+
+    function renderPhotos() {
       photoPreview.innerHTML = '';
-      shown.slice(0, 8).forEach(function (file) {
+      selectedPhotos.forEach(function (file, index) {
+        const box = document.createElement('div');
+        box.className = 'photo-item';
         const img = document.createElement('img');
         img.src = URL.createObjectURL(file);
         img.alt = file.name;
-        photoPreview.appendChild(img);
+        const remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'photo-remove';
+        remove.setAttribute('aria-label', '移除 ' + file.name);
+        remove.textContent = '×';
+        remove.addEventListener('click', function () {
+          URL.revokeObjectURL(img.src);
+          selectedPhotos.splice(index, 1);
+          renderPhotos();
+        });
+        box.appendChild(img);
+        box.appendChild(remove);
+        photoPreview.appendChild(box);
       });
-      if (!files.length) {
-        photoHint.textContent = '尚未选择图片，发送前会自动压缩。';
+      const totalBytes = selectedPhotos.reduce(function (sum, file) { return sum + file.size; }, 0);
+      if (!selectedPhotos.length) {
+        photoHint.textContent = '尚未选择图片，可多次点击「添加图片」继续添加，发送前会自动压缩。';
         return;
       }
-      photoHint.textContent = '已选 ' + shown.length + ' 张 · ' + (totalBytes / 1048576).toFixed(1) + ' MB'
-        + (files.length > MAX_PHOTOS ? ' · 只发送前 ' + MAX_PHOTOS + ' 张' : '');
-    });
+      photoHint.textContent = '已选 ' + selectedPhotos.length + ' / ' + MAX_PHOTOS + ' 张 · ' + (totalBytes / 1048576).toFixed(1) + ' MB';
+    }
 
     function compressPhoto(file) {
       return new Promise(function (resolve) {
@@ -351,7 +380,7 @@
     }
 
     async function preparePhotos(status) {
-      const files = Array.prototype.slice.call(photoInput.files).slice(0, MAX_PHOTOS);
+      const files = selectedPhotos.slice(0, MAX_PHOTOS);
       const result = [];
       let totalBytes = 0;
       for (let index = 0; index < files.length; index++) {
@@ -410,6 +439,8 @@
         const result = await response.json().catch(function () { return {}; });
         if (response.ok && result.ok) {
           formEl.reset();
+          selectedPhotos = [];
+          renderPhotos();
           status.textContent = '需求已提交，销售将在一个工作日内回复。';
           return;
         }
