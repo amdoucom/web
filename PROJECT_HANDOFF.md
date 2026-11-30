@@ -44,7 +44,7 @@
    - 电话链接：`tel:+8618673160716`
    - 国内显示：`18673160716`
 3. **邮件报价**：用于提交较完整的设备和产品需求，发往销售邮箱。
-   - 邮箱：`ykltinazhang@zohomail.com`
+   - 邮箱：`ykltinazhang@zohomail.cn`
 
 工作时间：周一至周五 8:00-17:00。页面目前承诺一个工作日内回复。
 
@@ -68,7 +68,7 @@
 
 1. 前端 `fetch('POST /api/quote')`，把表单字段以 JSON 提交；
 2. Worker 校验必填项（姓名、联系电话、客户邮箱）与邮箱格式，超长字段会被截断；
-3. 通过 Resend API 发信到 `env.QUOTE_TO`（默认 `ykltinazhang@zohomail.com`），`reply-to` 为客户邮箱；
+3. 通过 Resend API 发信到 `env.QUOTE_TO`（默认 `ykltinazhang@zohomail.cn`），`reply-to` 为客户邮箱；
 4. 成功后前端清空表单并提示“一个工作日内回复”。
 
 回退机制与限制：
@@ -149,7 +149,7 @@ npx wrangler deploy
 npx wrangler secret put RESEND_API_KEY     # 填入 Resend 后台创建的 API Key
 ```
 
-可选变量：`QUOTE_TO`（默认 `ykltinazhang@zohomail.com`）、`QUOTE_FROM`（默认 `onboarding@resend.dev`）。Resend 未验证自有域名时，发件地址只能用 `onboarding@resend.dev`，且只能发到 Resend 账号注册邮箱——因此 Resend 账号需用 `ykltinazhang@zohomail.com` 注册，否则请先验证自有域名再改 `QUOTE_FROM`。
+可选变量：`QUOTE_TO`（默认 `ykltinazhang@zohomail.cn`）、`QUOTE_FROM`（默认 `onboarding@resend.dev`）。Resend 未验证自有域名时，发件地址只能用 `onboarding@resend.dev`，且只能发到 Resend 账号注册邮箱——因此 Resend 账号需用 `ykltinazhang@zohomail.cn` 注册，否则请先验证自有域名再改 `QUOTE_FROM`。
 
 本地调试用 `npx wrangler dev --port 8787`，密钥放在项目根目录 `.dev.vars`（不要提交到仓库）。
 
@@ -188,7 +188,7 @@ npx wrangler secret put RESEND_API_KEY     # 填入 Resend 后台创建的 API K
 必须保留三种独立联系方式：
 1. WhatsApp 即时联系：https://wa.me/8618673160716
 2. 电话直接通话：18673160716
-3. 邮件报价表单，发往 ykltinazhang@zohomail.com
+3. 邮件报价表单，发往 ykltinazhang@zohomail.cn
 
 当前优先处理：
 - 增加国家、设备品牌/型号、OEM 编号字段；

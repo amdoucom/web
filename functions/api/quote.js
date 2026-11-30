@@ -1,4 +1,4 @@
-const DEFAULT_TO = 'ykltinazhang@zohomail.com';
+const DEFAULT_TO = 'ykltinazhang@zohomail.cn';
 const DEFAULT_FROM = 'onboarding@resend.dev';
 const MAX_FIELD_LENGTH = 500;
 
