@@ -22,7 +22,9 @@
   - `public/index-zh.html`：中文网页。
   - `public/hero-hydraulic.jpg`：首屏主视觉图，2227×1310，画面为齿轮泵、多路阀、马达三件产品。
   - `public/product-gear-pump.jpg`、`public/product-valve.jpg`、`public/product-motor.jpg`：产品卡片图，1670×1747。
-  - `public/favicon.svg`、`public/favicon.ico`、`public/favicon.png`：站点图标，红色圆形 + 字母 H。
+  - `public/favicon.svg`、`public/favicon.ico`、`public/favicon.png`：站点图标，红色圆形 + 字母 H（`favicon.ico` 为标准 ICO 容器，内嵌 32×32 PNG）。
+  - `public/_headers`：安全响应头（nosniff、SAMEORIGIN、Referrer-Policy、Permissions-Policy、CSP）与图片 1 天缓存 + stale-while-revalidate。
+  - `public/robots.txt`、`public/sitemap.xml`：爬虫规则与站点地图。
   - `public/brand-changyuan.jpg`（536×286，HCHC 长源液压）、`public/brand-wany.jpg`（411×187，WANY）、`public/brand-dali.jpg`（355×202，镇江大力马达）：合作品牌区 logo，由销售提供的原图裁掉多余留白后生成。
 - `src/worker.js`：Worker 入口，转发 `/api/quote` 给下面的处理函数，其余请求交给静态资源。
 - `functions/api/quote.js`：报价接口实现，导出 `onRequestPost`，被 `src/worker.js` 调用。
