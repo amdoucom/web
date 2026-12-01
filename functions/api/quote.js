@@ -24,6 +24,17 @@ function json(data, status = 200) {
   });
 }
 
+// 只接受本站页面发起的提交，降低跨站脚本刷表单的风险
+function isSameOrigin(request) {
+  const origin = request.headers.get('origin');
+  if (!origin) return true;
+  try {
+    return new URL(origin).host === new URL(request.url).host;
+  } catch (error) {
+    return false;
+  }
+}
+
 function clean(value, key) {
   if (value === null || value === undefined) return '';
   const limit = LIMITS[key] || MAX_FIELD_LENGTH;
@@ -65,6 +76,10 @@ function buildBody(fields, photoCount) {
 }
 
 export async function onRequestPost({ request, env }) {
+  if (!isSameOrigin(request)) {
+    return json({ ok: false, error: 'origin_not_allowed' }, 403);
+  }
+
   let payload;
   try {
     payload = await request.json();
