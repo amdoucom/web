@@ -338,15 +338,15 @@
           <p class="eyebrow">Quote Request</p>
           <h2>Submit a Quote Request</h2>
           <p>Share your product requirement, quantity and reference photos so sales can confirm the model and price.</p>
-          <div class="reply-note">Submitting sends your request straight to our sales inbox at ykltinazhang@zohomail.cn, no email app required. You can attach up to 20 product photos, which are compressed automatically before sending. If automatic sending is unavailable, a prepared email draft opens instead.</div>
+          <div class="reply-note">Fields marked * are required; please provide either your email or WhatsApp number so sales can reply. Submitting sends your request straight to our sales inbox at ykltinazhang@zohomail.cn, no email app required. You can attach up to 20 product photos, which are compressed automatically before sending. If automatic sending is unavailable, a prepared email draft opens instead.</div>
         </div>
         <form id="quote-form">
-          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="Enter your name"></div>
-          <div class="field"><label for="company">Company name</label><input id="company" name="company" autocomplete="organization" placeholder="Enter your company"></div>
-          <div class="field"><label for="customer-phone">Your contact number</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="Phone or WhatsApp number"></div>
-          <div class="field"><label for="country">Country / Region</label><input id="country" name="country" placeholder="e.g. China, USA, Indonesia"></div>
-          <div class="field"><label for="customer-email">Your email (or WhatsApp)</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="So we can send you the quotation"></div>
-          <div class="field"><label for="customer-whatsapp">Your WhatsApp (or email)</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="e.g. +86 138 0000 0000"></div>
+          <div class="field"><label for="name">Your name (optional)</label><input id="name" name="name" autocomplete="name" placeholder="How should we address you"></div>
+          <div class="field"><label for="company">Company name (optional)</label><input id="company" name="company" autocomplete="organization" placeholder="Helps us prepare a formal quotation"></div>
+          <div class="field"><label for="customer-phone">Phone / WeChat (optional)</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="Only if you don't use WhatsApp"></div>
+          <div class="field"><label for="country">Country / Region (optional)</label><input id="country" name="country" placeholder="e.g. China, USA, Indonesia"></div>
+          <div class="field"><label for="customer-email">Your email (one of the two)</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="Fill this or WhatsApp"></div>
+          <div class="field"><label for="customer-whatsapp">Your WhatsApp (one of the two)</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="Fill this or email, e.g. +86 138 0000 0000"></div>
           <div class="field"><label for="model">Product model / requirement *</label><input id="model" name="model" required placeholder="e.g. gear pump model or what you need"></div>
           <div class="field"><label for="quantity">Purchase quantity *</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter quantity"></div>
           <div class="field full">
@@ -356,7 +356,7 @@
             <p class="hint" id="photos-hint">No images selected. Click "Add photos" as often as you like; images are resized automatically before sending.</p>
             <div class="photo-preview" id="photo-preview"></div>
           </div>
-          <div class="field full"><label for="note">Additional notes</label><textarea id="note" name="note" placeholder="Operating conditions or other requirements"></textarea></div>
+          <div class="field full"><label for="note">Notes (optional)</label><textarea id="note" name="note" placeholder="Operating conditions, brand preference or other requirements"></textarea></div>
           <div class="hp-field" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="quote-actions"><button class="button" type="submit">Send Quote Request</button></div>
           <p id="form-message" role="status" aria-live="polite"></p>

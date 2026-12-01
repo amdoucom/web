@@ -340,15 +340,15 @@
           <p class="eyebrow">在线报价</p>
           <h2>提交报价需求</h2>
           <p>请填写产品需求、数量和参考图片，销售可据此确认型号与报价。</p>
-          <div class="reply-note">提交后需求会直接发送到销售邮箱 ykltinazhang@zohomail.cn，无需配置本地邮件应用。可上传最多 20 张产品图片，系统会自动压缩后随邮件发送。若自动发送暂时不可用，会改为打开已填好的邮件草稿供您手动发送。</div>
+          <div class="reply-note">带 * 为必填；邮箱与 WhatsApp 至少填写一项，便于销售回复。提交后需求会直接发送到销售邮箱 ykltinazhang@zohomail.cn，无需配置本地邮件应用。可上传最多 20 张产品图片，系统会自动压缩后随邮件发送。若自动发送暂时不可用，会改为打开已填好的邮件草稿供您手动发送。</div>
         </div>
         <form id="quote-form">
-          <div class="field"><label for="name">姓名</label><input id="name" name="name" autocomplete="name" placeholder="请输入您的姓名"></div>
-          <div class="field"><label for="company">公司名称</label><input id="company" name="company" autocomplete="organization" placeholder="请输入公司名称"></div>
-          <div class="field"><label for="customer-phone">您的联系电话</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="请输入便于联系的手机号"></div>
-          <div class="field"><label for="country">国家 / 地区</label><input id="country" name="country" placeholder="例如：中国、美国、印尼"></div>
-          <div class="field"><label for="customer-email">您的邮箱（与 WhatsApp 二选一）</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="便于接收报价"></div>
-          <div class="field"><label for="customer-whatsapp">您的 WhatsApp（与邮箱二选一）</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="例如：+86 138 0000 0000"></div>
+          <div class="field"><label for="name">姓名（选填）</label><input id="name" name="name" autocomplete="name" placeholder="怎么称呼您"></div>
+          <div class="field"><label for="company">公司名称（选填）</label><input id="company" name="company" autocomplete="organization" placeholder="便于我们准备正式报价"></div>
+          <div class="field"><label for="customer-phone">电话 / 微信（选填）</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="不用 WhatsApp 时可填这里"></div>
+          <div class="field"><label for="country">国家 / 地区（选填）</label><input id="country" name="country" placeholder="例如：中国、美国、印尼"></div>
+          <div class="field"><label for="customer-email">您的邮箱（二选一必填）</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="与 WhatsApp 填一项即可"></div>
+          <div class="field"><label for="customer-whatsapp">您的 WhatsApp（二选一必填）</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="与邮箱填一项即可，如 +86 138 0000 0000"></div>
           <div class="field"><label for="model">产品型号 / 需求 *</label><input id="model" name="model" required placeholder="例如：齿轮泵型号或所需产品"></div>
           <div class="field"><label for="quantity">采购数量 *</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="请输入采购数量"></div>
           <div class="field full">
@@ -358,7 +358,7 @@
             <p class="hint" id="photos-hint">尚未选择图片，可多次点击「添加图片」继续添加，发送前会自动压缩。</p>
             <div class="photo-preview" id="photo-preview"></div>
           </div>
-          <div class="field full"><label for="note">备注信息</label><textarea id="note" name="note" placeholder="设备工况或其他要求"></textarea></div>
+          <div class="field full"><label for="note">备注（选填）</label><textarea id="note" name="note" placeholder="设备工况、品牌偏好或其他要求"></textarea></div>
           <div class="hp-field" aria-hidden="true"><label for="website">网站</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <div class="quote-actions"><button class="button" type="submit">提交报价需求</button></div>
           <p id="form-message" role="status" aria-live="polite"></p>
