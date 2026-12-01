@@ -191,27 +191,33 @@
     .quote-intro p { color: var(--muted); font-size: 14px; }
     .reply-note { margin-top: 22px; padding: 14px 16px; border-left: 3px solid var(--red); background: var(--soft); font-size: 14px; }
     .reply-note a { color: var(--red); font-weight: 600; text-decoration: underline; }
-    form { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 26px; border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(30,20,20,.05); }
-    .field { display: grid; gap: 6px; }
+    form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; padding: 28px; border: 1px solid var(--line); box-shadow: 0 8px 28px rgba(30,20,20,.05); }
+    .field { display: grid; gap: 7px; align-content: start; }
     .field.full { grid-column: 1 / -1; }
-    label { font-size: 13px; font-weight: 600; }
-    input, textarea { width: 100%; padding: 11px 12px; border: 1px solid #d9d5d2; border-radius: 2px; background: #fff; outline: none; }
-    input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 2px rgba(169,35,43,.08); }
-    textarea { min-height: 100px; resize: vertical; }
+    .field-group { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 4px 0 2px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
+    .field-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    label, .field-label { font-size: 13px; font-weight: 600; color: #3a3a3a; }
+    .req { margin-left: 2px; color: var(--red); }
+    input, textarea { width: 100%; padding: 12px 13px; border: 1px solid #dcd8d5; border-radius: 4px; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
+    input::placeholder, textarea::placeholder { color: #a9a4a0; }
+    input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(169,35,43,.09); }
+    textarea { min-height: 92px; resize: vertical; }
     .hint { color: var(--muted); font-size: 12px; }
     .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-    .file-picker { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 40px; padding: 0 20px; border: 1px solid var(--red); border-radius: 3px; color: var(--red); background: #fff; font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s; }
+    .photo-field { display: grid; gap: 8px; padding: 14px; border: 1px dashed #d7d1cc; border-radius: 4px; background: #fcfbfa; }
+    .photo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .file-picker { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 15px; border: 1px solid var(--red); border-radius: 3px; color: var(--red); background: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: .2s; }
     .file-picker:hover { color: #fff; background: var(--red); }
-    .field-label { font-size: 13px; font-weight: 600; }
-    .photo-preview { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-    .photo-preview img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); display: block; }
+    .photo-preview { display: flex; flex-wrap: wrap; gap: 8px; }
+    .photo-preview:empty { display: none; }
+    .photo-preview img { width: 68px; height: 68px; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); display: block; }
     .photo-item { position: relative; }
     .photo-remove { position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; display: grid; place-items: center; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: #666; font-size: 13px; line-height: 1; cursor: pointer; transition: .15s; }
     .photo-remove:hover { color: #fff; background: var(--red); border-color: var(--red); }
     .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-    .quote-actions { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; }
-    .quote-actions .button { min-width: 150px; }
-    #form-message { grid-column: 1 / -1; min-height: 24px; margin: 0; color: var(--red-dark); font-size: 13px; }
+    .quote-actions { grid-column: 1 / -1; display: flex; margin-top: 4px; }
+    .quote-actions .button { flex: 1; min-height: 48px; font-size: 15px; letter-spacing: .02em; }
+    #form-message { grid-column: 1 / -1; min-height: 20px; margin: -6px 0 0; color: var(--red-dark); font-size: 13px; text-align: center; }
     footer { padding: 22px 0; color: #ddd; background: #252525; font-size: 13px; }
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .mobile-contact, .nav-toggle, .mobile-nav-quote { display: none; }
@@ -253,7 +259,7 @@
       .brand-item img { max-width: 60px; }
       .brand-item span { font-size: 12px; }
       form { grid-template-columns: 1fr; padding: 19px; }
-      .field.full, .quote-actions, #form-message { grid-column: auto; }
+      .field.full, .field-group, .quote-actions, #form-message { grid-column: auto; }
       .quote-actions .button { width: 100%; }
       .mobile-contact { display: block; position: fixed; right: 14px; bottom: 14px; z-index: 8; box-shadow: 0 5px 16px rgba(0,0,0,.2); }
     }
@@ -341,17 +347,21 @@
           <div class="reply-note">Fields marked * are required; please provide either your email or WhatsApp number so sales can reply. Submitting sends your request straight to our sales inbox at ykltinazhang@zohomail.cn, no email app required. You can attach up to 20 product photos, which are compressed automatically before sending. If automatic sending is unavailable, a prepared email draft opens instead.</div>
         </div>
         <form id="quote-form">
+          <p class="field-group">Contact details</p>
           <div class="field"><label for="name">Your name (optional)</label><input id="name" name="name" autocomplete="name" placeholder="How should we address you"></div>
           <div class="field"><label for="company">Company name (optional)</label><input id="company" name="company" autocomplete="organization" placeholder="Helps us prepare a formal quotation"></div>
-          <div class="field"><label for="customer-phone">Phone / WeChat (optional)</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="Only if you don't use WhatsApp"></div>
-          <div class="field"><label for="country">Country / Region (optional)</label><input id="country" name="country" placeholder="e.g. China, USA, Indonesia"></div>
           <div class="field"><label for="customer-email">Your email (one of the two)</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="Fill this or WhatsApp"></div>
           <div class="field"><label for="customer-whatsapp">Your WhatsApp (one of the two)</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="Fill this or email, e.g. +86 138 0000 0000"></div>
-          <div class="field"><label for="model">Product model / requirement *</label><input id="model" name="model" required placeholder="e.g. gear pump model or what you need"></div>
-          <div class="field"><label for="quantity">Purchase quantity *</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter quantity"></div>
-          <div class="field full">
-            <span class="field-label">Product photos (up to 20)</span>
-            <label class="file-picker" for="photos">Add photos</label>
+          <div class="field"><label for="customer-phone">Phone / WeChat (optional)</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="Only if you don't use WhatsApp"></div>
+          <div class="field"><label for="country">Country / Region (optional)</label><input id="country" name="country" placeholder="e.g. China, USA, Indonesia"></div>
+          <p class="field-group">Your requirement</p>
+          <div class="field"><label for="model">Product model / requirement<span class="req">*</span></label><input id="model" name="model" required placeholder="e.g. gear pump model or what you need"></div>
+          <div class="field"><label for="quantity">Purchase quantity<span class="req">*</span></label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter quantity"></div>
+          <div class="field full photo-field">
+            <div class="photo-head">
+              <span class="field-label">Product photos (optional, up to 20)</span>
+              <label class="file-picker" for="photos">Add photos</label>
+            </div>
             <input class="file-input" id="photos" name="photos" type="file" accept="image/*" multiple>
             <p class="hint" id="photos-hint">No images selected. Click "Add photos" as often as you like; images are resized automatically before sending.</p>
             <div class="photo-preview" id="photo-preview"></div>
