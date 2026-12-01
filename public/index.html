@@ -196,6 +196,7 @@
     .field.full { grid-column: 1 / -1; }
     .field-group { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; margin: 4px 0 2px; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; }
     .field-group::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .group-hint { grid-column: 1 / -1; margin: -4px 0 2px; color: var(--muted); font-size: 12px; line-height: 1.6; }
     label, .field-label { font-size: 13px; font-weight: 600; color: #3a3a3a; }
     .req { margin-left: 2px; color: var(--red); }
     input, textarea { width: 100%; padding: 12px 13px; border: 1px solid #dcd8d5; border-radius: 4px; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
@@ -344,15 +345,16 @@
           <p class="eyebrow">Quote Request</p>
           <h2>Submit a Quote Request</h2>
           <p>Share your product requirement, quantity and reference photos so sales can confirm the model and price.</p>
-          <div class="reply-note">Fields marked * are required; please provide either your email or WhatsApp number so sales can reply. Submitting sends your request straight to our sales inbox at ykltinazhang@zohomail.cn, no email app required. You can attach up to 20 product photos, which are compressed automatically before sending. If automatic sending is unavailable, a prepared email draft opens instead.</div>
+          <div class="reply-note">Fields marked * are required; please provide at least one of phone/WeChat, email or WhatsApp. Submitting sends your request straight to our sales inbox at ykltinazhang@zohomail.cn, no email app required. You can attach up to 20 product photos, which are compressed automatically before sending. If automatic sending is unavailable, a prepared email draft opens instead.</div>
         </div>
         <form id="quote-form">
           <p class="field-group">Contact details</p>
+          <p class="group-hint">Fill any one of phone/WeChat, email or WhatsApp. Customers in China can use phone or WeChat; overseas customers can use email or WhatsApp.</p>
           <div class="field"><label for="name">Your name (optional)</label><input id="name" name="name" autocomplete="name" placeholder="How should we address you"></div>
           <div class="field"><label for="company">Company name (optional)</label><input id="company" name="company" autocomplete="organization" placeholder="Helps us prepare a formal quotation"></div>
-          <div class="field"><label for="customer-email">Your email (one of the two)</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="Fill this or WhatsApp"></div>
-          <div class="field"><label for="customer-whatsapp">Your WhatsApp (one of the two)</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="Fill this or email, e.g. +86 138 0000 0000"></div>
-          <div class="field"><label for="customer-phone">Phone / WeChat (optional)</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="Only if you don't use WhatsApp"></div>
+          <div class="field"><label for="customer-email">Your email (recommended)</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="Best for overseas customers"></div>
+          <div class="field"><label for="customer-whatsapp">Your WhatsApp (recommended)</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="Best for overseas customers, e.g. +86 138 0000 0000"></div>
+          <div class="field"><label for="customer-phone">Phone / WeChat (optional)</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="Customers in China: phone or WeChat ID"></div>
           <div class="field"><label for="country">Country / Region (optional)</label><input id="country" name="country" placeholder="e.g. China, USA, Indonesia"></div>
           <p class="field-group">Your requirement</p>
           <div class="field"><label for="model">Product model / requirement<span class="req">*</span></label><input id="model" name="model" required placeholder="e.g. gear pump model or what you need"></div>
@@ -508,8 +510,9 @@
 
       const email = (payload.customer_email || '').toString().trim();
       const whatsapp = (payload.customer_whatsapp || '').toString().trim();
-      if (!email && !whatsapp) {
-        status.textContent = 'Please provide either your email or WhatsApp number so we can reply.';
+      const phone = (payload.customer_phone || '').toString().trim();
+      if (!email && !whatsapp && !phone) {
+        status.textContent = 'Please leave a phone/WeChat, email or WhatsApp number so we can reach you.';
         return;
       }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {

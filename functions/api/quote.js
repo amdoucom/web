@@ -89,8 +89,8 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'missing_required_fields' }, 400);
   }
 
-  // 邮箱与 WhatsApp 至少填写一项，否则销售无法回复
-  if (!fields.customer_email && !fields.customer_whatsapp) {
+  // 手机号/微信、邮箱、WhatsApp 至少填写一项，否则销售无法联系客户
+  if (!fields.customer_phone && !fields.customer_email && !fields.customer_whatsapp) {
     return json({ ok: false, error: 'missing_contact' }, 400);
   }
   if (fields.customer_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.customer_email)) {
