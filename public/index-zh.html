@@ -205,7 +205,8 @@
     textarea { min-height: 92px; resize: vertical; }
     .hint { color: var(--muted); font-size: 12px; }
     .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-    .photo-field { display: grid; gap: 8px; padding: 14px; border: 1px dashed #d7d1cc; border-radius: 4px; background: #fcfbfa; }
+    .photo-field { display: grid; gap: 8px; padding: 14px; border: 1px dashed #d7d1cc; border-radius: 4px; background: #fcfbfa; cursor: pointer; transition: border-color .2s, background .2s; }
+    .photo-field:hover { border-color: var(--red); background: #fff; }
     .photo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .file-picker { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 15px; border: 1px solid var(--red); border-radius: 3px; color: var(--red); background: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: .2s; }
     .file-picker:hover { color: #fff; background: var(--red); }
@@ -264,6 +265,8 @@
       form { grid-template-columns: 1fr; padding: 19px; }
       .field.full, .field-group, .quote-actions, #form-message { grid-column: auto; }
       .quote-actions .button { width: 100%; }
+      .file-picker { min-height: 42px; padding: 0 18px; }
+      .photo-remove { width: 24px; height: 24px; top: -8px; right: -8px; font-size: 14px; }
       .mobile-contact { display: block; position: fixed; right: 14px; bottom: 14px; z-index: 8; box-shadow: 0 5px 16px rgba(0,0,0,.2); }
     }
   </style>
@@ -352,15 +355,47 @@
         <form id="quote-form">
           <p class="field-group">联系人信息</p>
           <p class="group-hint">以上手机号 / 微信、邮箱、WhatsApp 填一项即可，方便我们联系您。</p>
-          <div class="field"><label for="name">姓名（选填）</label><input id="name" name="name" autocomplete="name" placeholder="怎么称呼您"></div>
-          <div class="field"><label for="company">公司名称（选填）</label><input id="company" name="company" autocomplete="organization" placeholder="便于我们准备正式报价"></div>
-          <div class="field"><label for="customer-phone">手机号 / 微信</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="手机号或微信号"></div>
-          <div class="field"><label for="customer-email">您的邮箱</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="用于接收报价"></div>
-          <div class="field"><label for="customer-whatsapp">您的 WhatsApp</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="例如：+86 138 0000 0000"></div>
-          <div class="field"><label for="country">国家 / 地区（选填）</label><input id="country" name="country" placeholder="例如：中国、美国、印尼"></div>
+          <div class="field"><label for="name">姓名（选填）</label><input id="name" name="name" autocomplete="name" enterkeyhint="next" placeholder="怎么称呼您"></div>
+          <div class="field"><label for="company">公司名称（选填）</label><input id="company" name="company" autocomplete="organization" enterkeyhint="next" placeholder="便于我们准备正式报价"></div>
+          <div class="field"><label for="customer-phone">手机号 / 微信</label><input id="customer-phone" name="customer_phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="手机号或微信号"></div>
+          <div class="field"><label for="customer-email">您的邮箱</label><input id="customer-email" name="customer_email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="用于接收报价"></div>
+          <div class="field"><label for="customer-whatsapp">您的 WhatsApp</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="例如：+86 138 0000 0000"></div>
+          <div class="field"><label for="country">国家 / 地区（选填）</label><input id="country" name="country" list="country-list" enterkeyhint="next" placeholder="输入或选择国家"></div>
+          <datalist id="country-list">
+            <option value="中国"></option>
+            <option value="印度"></option>
+            <option value="印度尼西亚"></option>
+            <option value="越南"></option>
+            <option value="泰国"></option>
+            <option value="马来西亚"></option>
+            <option value="菲律宾"></option>
+            <option value="俄罗斯"></option>
+            <option value="土耳其"></option>
+            <option value="伊朗"></option>
+            <option value="沙特阿拉伯"></option>
+            <option value="阿联酋"></option>
+            <option value="埃及"></option>
+            <option value="南非"></option>
+            <option value="尼日利亚"></option>
+            <option value="巴西"></option>
+            <option value="墨西哥"></option>
+            <option value="秘鲁"></option>
+            <option value="智利"></option>
+            <option value="美国"></option>
+            <option value="加拿大"></option>
+            <option value="德国"></option>
+            <option value="意大利"></option>
+            <option value="西班牙"></option>
+            <option value="波兰"></option>
+            <option value="英国"></option>
+            <option value="澳大利亚"></option>
+            <option value="哈萨克斯坦"></option>
+            <option value="巴基斯坦"></option>
+            <option value="孟加拉国"></option>
+          </datalist>
           <p class="field-group">需求信息</p>
-          <div class="field"><label for="model">产品型号 / 需求<span class="req">*</span></label><input id="model" name="model" required placeholder="例如：齿轮泵型号或所需产品"></div>
-          <div class="field"><label for="quantity">采购数量<span class="req">*</span></label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="请输入采购数量"></div>
+          <div class="field"><label for="model">产品型号 / 需求<span class="req">*</span></label><input id="model" name="model" required enterkeyhint="next" placeholder="例如：齿轮泵型号或所需产品"></div>
+          <div class="field"><label for="quantity">采购数量<span class="req">*</span></label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" enterkeyhint="next" required placeholder="请输入采购数量"></div>
           <div class="field full photo-field">
             <div class="photo-head">
               <span class="field-label">产品图片（选填，最多 20 张）</span>
@@ -497,6 +532,27 @@
         navToggle.setAttribute('aria-expanded', 'false');
       });
     });
+    const quoteFormEl = document.getElementById('quote-form');
+    // 回车跳到下一个输入框，避免误触提交；中文输入法选词时不受影响
+    quoteFormEl.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+      if (event.target.tagName !== 'INPUT') return;
+      const inputs = Array.prototype.filter.call(quoteFormEl.querySelectorAll('input'), function (el) {
+        return el.type !== 'file' && el.id !== 'website';
+      });
+      const index = inputs.indexOf(event.target);
+      if (index === -1) return;
+      event.preventDefault();
+      if (inputs[index + 1]) inputs[index + 1].focus();
+    });
+    // 点击图片区域任意位置即可添加图片，扩大可点范围
+    const photoField = document.querySelector('.photo-field');
+    if (photoField) {
+      photoField.addEventListener('click', function (event) {
+        if (event.target.closest('.photo-remove') || event.target.closest('.file-picker')) return;
+        document.getElementById('photos').click();
+      });
+    }
     document.getElementById('quote-form').addEventListener('submit', async function (event) {
       event.preventDefault();
       const formEl = event.currentTarget;

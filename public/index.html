@@ -205,7 +205,8 @@
     textarea { min-height: 92px; resize: vertical; }
     .hint { color: var(--muted); font-size: 12px; }
     .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
-    .photo-field { display: grid; gap: 8px; padding: 14px; border: 1px dashed #d7d1cc; border-radius: 4px; background: #fcfbfa; }
+    .photo-field { display: grid; gap: 8px; padding: 14px; border: 1px dashed #d7d1cc; border-radius: 4px; background: #fcfbfa; cursor: pointer; transition: border-color .2s, background .2s; }
+    .photo-field:hover { border-color: var(--red); background: #fff; }
     .photo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .file-picker { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 15px; border: 1px solid var(--red); border-radius: 3px; color: var(--red); background: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: .2s; }
     .file-picker:hover { color: #fff; background: var(--red); }
@@ -262,6 +263,8 @@
       form { grid-template-columns: 1fr; padding: 19px; }
       .field.full, .field-group, .quote-actions, #form-message { grid-column: auto; }
       .quote-actions .button { width: 100%; }
+      .file-picker { min-height: 42px; padding: 0 18px; }
+      .photo-remove { width: 24px; height: 24px; top: -8px; right: -8px; font-size: 14px; }
       .mobile-contact { display: block; position: fixed; right: 14px; bottom: 14px; z-index: 8; box-shadow: 0 5px 16px rgba(0,0,0,.2); }
     }
   </style>
@@ -350,15 +353,47 @@
         <form id="quote-form">
           <p class="field-group">Contact details</p>
           <p class="group-hint">Fill any one of the phone/WeChat, email or WhatsApp fields below.</p>
-          <div class="field"><label for="name">Your name (optional)</label><input id="name" name="name" autocomplete="name" placeholder="How should we address you"></div>
-          <div class="field"><label for="company">Company name (optional)</label><input id="company" name="company" autocomplete="organization" placeholder="Helps us prepare a formal quotation"></div>
-          <div class="field"><label for="customer-email">Your email</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="Where we send the quotation"></div>
-          <div class="field"><label for="customer-whatsapp">Your WhatsApp</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="e.g. +86 138 0000 0000"></div>
-          <div class="field"><label for="customer-phone">Phone / WeChat (optional)</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="Phone number or WeChat ID"></div>
-          <div class="field"><label for="country">Country / Region (optional)</label><input id="country" name="country" placeholder="e.g. China, USA, Indonesia"></div>
+          <div class="field"><label for="name">Your name (optional)</label><input id="name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="How should we address you"></div>
+          <div class="field"><label for="company">Company name (optional)</label><input id="company" name="company" autocomplete="organization" autocapitalize="words" enterkeyhint="next" placeholder="Helps us prepare a formal quotation"></div>
+          <div class="field"><label for="customer-email">Your email</label><input id="customer-email" name="customer_email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Where we send the quotation"></div>
+          <div class="field"><label for="customer-whatsapp">Your WhatsApp</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="e.g. +86 138 0000 0000"></div>
+          <div class="field"><label for="customer-phone">Phone / WeChat (optional)</label><input id="customer-phone" name="customer_phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="Phone number or WeChat ID"></div>
+          <div class="field"><label for="country">Country / Region (optional)</label><input id="country" name="country" list="country-list" enterkeyhint="next" placeholder="Type or pick a country"></div>
+          <datalist id="country-list">
+            <option value="China"></option>
+            <option value="India"></option>
+            <option value="Indonesia"></option>
+            <option value="Vietnam"></option>
+            <option value="Thailand"></option>
+            <option value="Malaysia"></option>
+            <option value="Philippines"></option>
+            <option value="Russia"></option>
+            <option value="Turkey"></option>
+            <option value="Iran"></option>
+            <option value="Saudi Arabia"></option>
+            <option value="United Arab Emirates"></option>
+            <option value="Egypt"></option>
+            <option value="South Africa"></option>
+            <option value="Nigeria"></option>
+            <option value="Brazil"></option>
+            <option value="Mexico"></option>
+            <option value="Peru"></option>
+            <option value="Chile"></option>
+            <option value="United States"></option>
+            <option value="Canada"></option>
+            <option value="Germany"></option>
+            <option value="Italy"></option>
+            <option value="Spain"></option>
+            <option value="Poland"></option>
+            <option value="United Kingdom"></option>
+            <option value="Australia"></option>
+            <option value="Kazakhstan"></option>
+            <option value="Pakistan"></option>
+            <option value="Bangladesh"></option>
+          </datalist>
           <p class="field-group">Your requirement</p>
-          <div class="field"><label for="model">Product model / requirement<span class="req">*</span></label><input id="model" name="model" required placeholder="e.g. gear pump model or what you need"></div>
-          <div class="field"><label for="quantity">Purchase quantity<span class="req">*</span></label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter quantity"></div>
+          <div class="field"><label for="model">Product model / requirement<span class="req">*</span></label><input id="model" name="model" required enterkeyhint="next" placeholder="e.g. gear pump model or what you need"></div>
+          <div class="field"><label for="quantity">Purchase quantity<span class="req">*</span></label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" enterkeyhint="next" required placeholder="Enter quantity"></div>
           <div class="field full photo-field">
             <div class="photo-head">
               <span class="field-label">Product photos (optional, up to 20)</span>
@@ -495,6 +530,27 @@
         navToggle.setAttribute('aria-expanded', 'false');
       });
     });
+    const quoteFormEl = document.getElementById('quote-form');
+    // 回车跳到下一个输入框，避免误触提交；中文输入法选词时不受影响
+    quoteFormEl.addEventListener('keydown', function (event) {
+      if (event.key !== 'Enter' || event.shiftKey || event.isComposing) return;
+      if (event.target.tagName !== 'INPUT') return;
+      const inputs = Array.prototype.filter.call(quoteFormEl.querySelectorAll('input'), function (el) {
+        return el.type !== 'file' && el.id !== 'website';
+      });
+      const index = inputs.indexOf(event.target);
+      if (index === -1) return;
+      event.preventDefault();
+      if (inputs[index + 1]) inputs[index + 1].focus();
+    });
+    // 点击图片区域任意位置即可添加图片，扩大可点范围
+    const photoField = document.querySelector('.photo-field');
+    if (photoField) {
+      photoField.addEventListener('click', function (event) {
+        if (event.target.closest('.photo-remove') || event.target.closest('.file-picker')) return;
+        document.getElementById('photos').click();
+      });
+    }
     document.getElementById('quote-form').addEventListener('submit', async function (event) {
       event.preventDefault();
       const formEl = event.currentTarget;
