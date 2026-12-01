@@ -212,6 +212,9 @@
     .brand-item img { display: block; max-width: 130px; max-height: 100%; object-fit: contain; }
     .brand-item span { font-size: 13px; font-weight: 600; white-space: nowrap; }
     .brand-item.brand-text span { font-size: 15px; letter-spacing: .04em; }
+    .brand-item.brand-stack { flex-direction: column; gap: 5px; padding: 10px 14px; }
+    .brand-item.brand-stack img { max-width: 124px; max-height: 54px; }
+    .brand-item.brand-stack span { font-size: 12.5px; line-height: 1.2; }
     .brand-list.brand-list-text { margin-top: 12px; }
     .quote { background: #fff; }
     .quote-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
@@ -288,6 +291,7 @@
       .brand-list > span, .brand-item { min-width: calc(50% - 8px); padding: 13px 8px; font-size: 13px; }
       .brand-item { height: 100px; padding: 10px 12px; gap: 6px; }
       .brand-item img { max-width: 110px; }
+      .brand-item.brand-stack img { max-width: 104px; max-height: 58px; }
       .brand-item span { font-size: 12px; }
       .brand-item.brand-text span { font-size: 13px; }
       form { grid-template-columns: 1fr; padding: 19px; }
@@ -368,9 +372,9 @@
         <div class="section-heading"><h2>Partner Brands</h2></div>
         <div class="brand-list">
           <div class="brand-item"><img src="brand-changyuan.webp" alt="Hefei Changyuan HCHC logo" width="536" height="286" loading="lazy"></div>
-          <div class="brand-item"><img src="brand-wany.webp" alt="Hefei Wanye WANY logo" width="411" height="187" loading="lazy"><span>Hefei Wanye</span></div>
+          <div class="brand-item brand-stack"><img src="brand-wany.webp" alt="Hefei Wanye WANY logo" width="411" height="187" loading="lazy"><span>Hefei Wanye</span></div>
           <div class="brand-item"><img src="brand-xinye.webp" alt="Hefei Xinye Hydraulic XY logo" width="600" height="459" loading="lazy"></div>
-          <div class="brand-item"><img src="brand-dali.webp" alt="Zhenjiang Dali logo" width="783" height="582" loading="lazy"><span>Zhenjiang Dali</span></div>
+          <div class="brand-item brand-stack"><img src="brand-dali.webp" alt="Zhenjiang Dali logo" width="783" height="582" loading="lazy"><span>Zhenjiang Dali</span></div>
           <div class="brand-item"><img src="brand-yuanye.webp" alt="Hefei Yuanye HFY logo" width="600" height="283" loading="lazy"></div>
           <div class="brand-item"><img src="brand-xieli.webp" alt="Xieli Hydraulic HXLC logo" width="600" height="290" loading="lazy"></div>
         </div>
