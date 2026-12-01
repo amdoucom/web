@@ -345,6 +345,8 @@
           <div class="field"><label for="company">Company name</label><input id="company" name="company" autocomplete="organization" placeholder="Enter your company"></div>
           <div class="field"><label for="customer-phone">Your contact number</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="Phone or WhatsApp number"></div>
           <div class="field"><label for="country">Country / Region</label><input id="country" name="country" placeholder="e.g. China, USA, Indonesia"></div>
+          <div class="field"><label for="customer-email">Your email (or WhatsApp)</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="So we can send you the quotation"></div>
+          <div class="field"><label for="customer-whatsapp">Your WhatsApp (or email)</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="e.g. +86 138 0000 0000"></div>
           <div class="field"><label for="model">Product model / requirement *</label><input id="model" name="model" required placeholder="e.g. gear pump model or what you need"></div>
           <div class="field"><label for="quantity">Purchase quantity *</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="Enter quantity"></div>
           <div class="field full">
@@ -494,6 +496,17 @@
       delete payload.photos;
       payload.elapsed_ms = Date.now() - formLoadedAt;
 
+      const email = (payload.customer_email || '').toString().trim();
+      const whatsapp = (payload.customer_whatsapp || '').toString().trim();
+      if (!email && !whatsapp) {
+        status.textContent = 'Please provide either your email or WhatsApp number so we can reply.';
+        return;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = 'That email address looks incorrect. Please check and try again.';
+        return;
+      }
+
       submitButton.disabled = true;
       status.textContent = 'Sending your request…';
 
@@ -532,6 +545,8 @@
         'Name: ' + (payload.name || 'Not provided'),
         'Company: ' + (payload.company || 'Not provided'),
         'Contact number: ' + (payload.customer_phone || 'Not provided'),
+        'Customer email: ' + (payload.customer_email || 'Not provided'),
+        'Customer WhatsApp: ' + (payload.customer_whatsapp || 'Not provided'),
         'Country / Region: ' + (payload.country || 'Not provided'),
         'Product model / requirement: ' + (payload.model || ''),
         'Purchase quantity: ' + (payload.quantity || ''),

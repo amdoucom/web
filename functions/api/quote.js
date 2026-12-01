@@ -9,6 +9,8 @@ const LIMITS = {
   name: 100,
   company: 150,
   customer_phone: 50,
+  customer_email: 120,
+  customer_whatsapp: 50,
   country: 80,
   model: 150,
   quantity: 20,
@@ -52,6 +54,8 @@ function buildBody(fields, photoCount) {
     '姓名 / Name: ' + (fields.name || '未填写'),
     '公司 / Company: ' + (fields.company || '未填写'),
     '联系电话 / Contact number: ' + (fields.customer_phone || '未填写'),
+    '客户邮箱 / Email: ' + (fields.customer_email || '未填写'),
+    '客户 WhatsApp: ' + (fields.customer_whatsapp || '未填写'),
     '国家地区 / Country: ' + (fields.country || '未填写'),
     '产品型号需求 / Product model: ' + fields.model,
     '采购数量 / Quantity: ' + fields.quantity,
@@ -85,6 +89,14 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'missing_required_fields' }, 400);
   }
 
+  // 邮箱与 WhatsApp 至少填写一项，否则销售无法回复
+  if (!fields.customer_email && !fields.customer_whatsapp) {
+    return json({ ok: false, error: 'missing_contact' }, 400);
+  }
+  if (fields.customer_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.customer_email)) {
+    return json({ ok: false, error: 'invalid_email' }, 400);
+  }
+
   const attachments = buildAttachments(payload.attachments);
   if (!attachments) {
     return json({ ok: false, error: 'attachments_too_large' }, 400);
@@ -99,6 +111,9 @@ export async function onRequestPost({ request, env }) {
     subject: '液压产品报价需求 / Quote request - ' + (fields.name || fields.model),
     text: buildBody(fields, attachments.length)
   };
+  if (fields.customer_email) {
+    message.reply_to = fields.customer_email;
+  }
   if (attachments.length) {
     message.attachments = attachments;
   }

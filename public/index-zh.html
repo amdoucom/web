@@ -347,6 +347,8 @@
           <div class="field"><label for="company">公司名称</label><input id="company" name="company" autocomplete="organization" placeholder="请输入公司名称"></div>
           <div class="field"><label for="customer-phone">您的联系电话</label><input id="customer-phone" name="customer_phone" type="tel" autocomplete="tel" placeholder="请输入便于联系的手机号"></div>
           <div class="field"><label for="country">国家 / 地区</label><input id="country" name="country" placeholder="例如：中国、美国、印尼"></div>
+          <div class="field"><label for="customer-email">您的邮箱（与 WhatsApp 二选一）</label><input id="customer-email" name="customer_email" type="email" autocomplete="email" placeholder="便于接收报价"></div>
+          <div class="field"><label for="customer-whatsapp">您的 WhatsApp（与邮箱二选一）</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" autocomplete="tel" placeholder="例如：+86 138 0000 0000"></div>
           <div class="field"><label for="model">产品型号 / 需求 *</label><input id="model" name="model" required placeholder="例如：齿轮泵型号或所需产品"></div>
           <div class="field"><label for="quantity">采购数量 *</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" required placeholder="请输入采购数量"></div>
           <div class="field full">
@@ -496,6 +498,17 @@
       delete payload.photos;
       payload.elapsed_ms = Date.now() - formLoadedAt;
 
+      const email = (payload.customer_email || '').toString().trim();
+      const whatsapp = (payload.customer_whatsapp || '').toString().trim();
+      if (!email && !whatsapp) {
+        status.textContent = '请至少填写您的邮箱或 WhatsApp 其中一项，销售才能回复您。';
+        return;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = '邮箱格式似乎不正确，请检查后再提交。';
+        return;
+      }
+
       submitButton.disabled = true;
       status.textContent = '正在发送您的需求…';
 
@@ -534,6 +547,8 @@
         '姓名：' + (payload.name || '未填写'),
         '公司：' + (payload.company || '未填写'),
         '联系电话：' + (payload.customer_phone || '未填写'),
+        '客户邮箱：' + (payload.customer_email || '未填写'),
+        '客户 WhatsApp：' + (payload.customer_whatsapp || '未填写'),
         '国家 / 地区：' + (payload.country || '未填写'),
         '产品型号 / 需求：' + (payload.model || ''),
         '采购数量：' + (payload.quantity || ''),
