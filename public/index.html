@@ -200,14 +200,14 @@
     label, .field-label { font-size: 13px; font-weight: 600; color: #3a3a3a; }
     .req { margin-left: 2px; color: var(--red); }
     input, textarea { width: 100%; padding: 12px 13px; border: 1px solid #dcd8d5; border-radius: 4px; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
-    input::placeholder, textarea::placeholder { color: #a9a4a0; }
+    input::placeholder, textarea::placeholder { color: #918c88; }
     input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(169,35,43,.09); }
     textarea { min-height: 92px; resize: vertical; }
     .hint { color: var(--muted); font-size: 12px; }
     .file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
     .photo-field { display: grid; gap: 8px; padding: 14px; border: 1px dashed #d7d1cc; border-radius: 4px; background: #fcfbfa; cursor: pointer; transition: border-color .2s, background .2s; }
     .photo-field:hover { border-color: var(--red); background: #fff; }
-    .photo-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .photo-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
     .file-picker { display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 0 15px; border: 1px solid var(--red); border-radius: 3px; color: var(--red); background: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: .2s; }
     .file-picker:hover { color: #fff; background: var(--red); }
     .photo-preview { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -263,9 +263,10 @@
       form { grid-template-columns: 1fr; padding: 19px; }
       .field.full, .field-group, .quote-actions, #form-message { grid-column: auto; }
       .quote-actions .button { width: 100%; }
-      .file-picker { min-height: 42px; padding: 0 18px; }
+      .file-picker { width: 100%; min-height: 42px; padding: 0 18px; }
       .photo-remove { width: 24px; height: 24px; top: -8px; right: -8px; font-size: 14px; }
       .mobile-contact { display: block; position: fixed; right: 14px; bottom: 14px; z-index: 8; box-shadow: 0 5px 16px rgba(0,0,0,.2); }
+      .mobile-contact.is-hidden { display: none; }
     }
   </style>
 </head>
@@ -358,7 +359,7 @@
           <div class="field"><label for="customer-email">Your email</label><input id="customer-email" name="customer_email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next" placeholder="Where we send the quotation"></div>
           <div class="field"><label for="customer-whatsapp">Your WhatsApp</label><input id="customer-whatsapp" name="customer_whatsapp" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="e.g. +86 138 0000 0000"></div>
           <div class="field"><label for="customer-phone">Phone / WeChat (optional)</label><input id="customer-phone" name="customer_phone" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="next" placeholder="Phone number or WeChat ID"></div>
-          <div class="field"><label for="country">Country / Region (optional)</label><input id="country" name="country" list="country-list" enterkeyhint="next" placeholder="Type or pick a country"></div>
+          <div class="field"><label for="country">Country / Region (optional)</label><input id="country" name="country" list="country-list" autocomplete="country-name" enterkeyhint="next" placeholder="Type or pick a country"></div>
           <datalist id="country-list">
             <option value="China"></option>
             <option value="India"></option>
@@ -551,6 +552,14 @@
         document.getElementById('photos').click();
       });
     }
+    // Hide the floating call button while the form is on screen so it never covers submit.
+    const mobileCta = document.querySelector('.mobile-contact');
+    const quoteSection = document.getElementById('quote');
+    if (mobileCta && quoteSection && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        mobileCta.classList.toggle('is-hidden', entries[0].isIntersecting);
+      }, { threshold: 0.15 }).observe(quoteSection);
+    }
     document.getElementById('quote-form').addEventListener('submit', async function (event) {
       event.preventDefault();
       const formEl = event.currentTarget;
@@ -564,19 +573,24 @@
       delete payload.photos;
       payload.elapsed_ms = Date.now() - formLoadedAt;
 
+      const emailInput = document.getElementById('customer-email');
+      const phoneInput = document.getElementById('customer-phone');
       const email = (payload.customer_email || '').toString().trim();
       const whatsapp = (payload.customer_whatsapp || '').toString().trim();
       const phone = (payload.customer_phone || '').toString().trim();
       if (!email && !whatsapp && !phone) {
         status.textContent = 'Please leave a phone/WeChat, email or WhatsApp number so we can reach you.';
+        phoneInput.focus();
         return;
       }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         status.textContent = 'That email address looks incorrect. Please check and try again.';
+        emailInput.focus();
         return;
       }
 
       submitButton.disabled = true;
+      submitButton.textContent = 'Sending…';
       status.textContent = 'Sending your request…';
 
       const attachments = await preparePhotos(status);
@@ -599,6 +613,21 @@
           selectedPhotos = [];
           renderPhotos();
           status.textContent = 'Request sent. Sales will reply within one working day.';
+          return;
+        }
+        // Show server-side validation errors directly instead of opening a mail draft.
+        if (result.error === 'missing_contact') {
+          status.textContent = 'Please leave a phone/WeChat, email or WhatsApp number so we can reach you.';
+          phoneInput.focus();
+          return;
+        }
+        if (result.error === 'invalid_email') {
+          status.textContent = 'That email address looks incorrect. Please check and try again.';
+          emailInput.focus();
+          return;
+        }
+        if (result.error === 'attachments_too_large') {
+          status.textContent = 'The selected photos are too large. Please remove some images and try again.';
           return;
         }
       } catch (error) {
