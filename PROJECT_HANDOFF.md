@@ -105,7 +105,7 @@
 - 新增 favicon（svg + ico + png），同时声明 `icon` 与 `shortcut icon`；
 - 首屏新增产品主视觉图，产品卡片由纯文字标签改为图文卡片；
 - 报价表单新增国家/地区、设备品牌、设备型号、OEM 配件编号四个选填字段，`mailto:` 正文同步包含这些字段；
-- 新增 `canonical`、`hreflang`（en / zh-CN / x-default）、Open Graph 与 Twitter Card 标签，`og:image` 指向 `https://web.amdoucom.workers.dev/hero-hydraulic.jpg`；
+- 新增 `canonical`、`hreflang`（en / zh-CN / x-default）、Open Graph 与 Twitter Card 标签，`og:image` 指向 `https://yakelihyd.com/hero-hydraulic.jpg`；
 - 中文页规范地址改为无扩展名的 `/index-zh`，避免 Workers 静态资源的 307 跳转；
 - 新增 `functions/api/quote.js`，报价表单改为 `fetch` 直发，失败时回退到邮件草稿；
 - 已用浏览器验证两页在桌面与手机宽度下无布局错乱、无 JS 报错、图片为真实产品图；表单回退分支已验证。
@@ -114,7 +114,7 @@
 
 ### 域名与搜索收录
 
-当前站点跑在 Cloudflare 公共子域名 `web.amdoucom.workers.dev` 上，不归自己所有、与海量站点共享域名信誉，很难在商业词上有排名。要真正做搜索流量，必须先换自有域名。
+当前站点已切换到自有域名 `https://yakelihyd.com`（阿里云注册，NS 指向 Cloudflare），旧 `workers.dev` 地址已做 301。后续工作转为内容与外链建设，并提交各搜索引擎收录。
 
 换域名后需要同步替换的位置（全部是硬编码）：
 
@@ -164,10 +164,12 @@
 
 `wrangler.toml` 当前内容指定：
 
-- 项目名：`web`，生产地址 `https://web.amdoucom.workers.dev`；
+- 项目名：`web`，生产地址 `https://yakelihyd.com`（`www.yakelihyd.com` 同样指向本站）；
+- 旧地址 `https://web.amdoucom.workers.dev` 由 `src/worker.js` 301 跳转到新域名；
 - Worker 入口：`src/worker.js`；
 - `compatibility_date`：`2026-09-01`；
-- 静态资源目录：`./public`，绑定名 `ASSETS`。
+- 静态资源目录：`./public`，绑定名 `ASSETS`，`run_worker_first = true`（旧域名 301 依赖于此）；
+- 自定义域名：`routes` 中以 `custom_domain = true` 绑定 `yakelihyd.com` 与 `www.yakelihyd.com`，域名注册在阿里云，NS 指向 Cloudflare（`celeste.ns.cloudflare.com` / `ganz.ns.cloudflare.com`）。
 
 首次或更新部署：
 

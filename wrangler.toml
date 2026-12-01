@@ -2,6 +2,14 @@ name = "web"
 main = "src/worker.js"
 compatibility_date = "2026-09-01"
 
+workers_dev = true
+
+routes = [
+  { pattern = "yakelihyd.com", custom_domain = true },
+  { pattern = "www.yakelihyd.com", custom_domain = true }
+]
+
 [assets]
 directory = "./public"
 binding = "ASSETS"
+run_worker_first = true
