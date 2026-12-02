@@ -126,6 +126,43 @@
             }
           }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "如何确认液压泵或阀的型号是否匹配我的设备？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "提供设备品牌型号或旧件铭牌照片（排量、额定压力、旋向、安装法兰），我们会在一个工作日内核对并给出可替代型号与报价。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "最小起订量是多少？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "常规型号 1 台起订；定制产品根据加工工艺与数量确认。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "交货期和发货方式是怎样的？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "常规型号一般 3–7 个工作日发出，支持快递、空运与海运，也可按您指定的货代安排。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "产品可以替代哪些进口品牌？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "常用型号可替代丹弗斯、力士乐、林德等品牌，需按排量、压力、安装尺寸逐项核对后再确认。"
+            }
+          }
+        ]
       }
     ]
   }
@@ -216,6 +253,13 @@
     .brand-item.brand-stack img { max-width: 124px; max-height: 54px; }
     .brand-item.brand-stack span { font-size: 12.5px; line-height: 1.2; }
     .brand-list.brand-list-text { margin-top: 12px; }
+    .faq-list { max-width: 860px; margin: 0 auto; border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary { position: relative; padding: 15px 30px 15px 0; font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; position: absolute; top: 50%; right: 4px; transform: translateY(-50%); color: var(--red); font-size: 20px; line-height: 1; }
+    .faq-item[open] summary::after { content: "–"; }
+    .faq-item p { margin: 0 0 15px; color: #5f5f5f; font-size: 14px; }
     .quote { background: #fff; }
     .quote-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
     .quote-intro { padding-top: 8px; }
@@ -334,7 +378,7 @@
           <a class="button whatsapp-button" href="https://wa.me/8618673160716" target="_blank" rel="noopener">WhatsApp 即时联系</a>
           <a class="button button-outline" href="#quote">提交报价需求</a>
         </div>
-        <div class="hero-image"><img src="hero-hydraulic.webp" alt="液压齿轮泵、多路阀与液压马达产品组合" loading="eager" fetchpriority="high" width="2227" height="1310"></div>
+        <div class="hero-image"><img src="hero-hydraulic.webp" alt="液压齿轮泵、多路阀与液压马达产品组合" loading="eager" fetchpriority="high" width="1200" height="706"></div>
         <div class="quick-points"><span>十余年行业经验</span><span>专业技术支持</span><span>一个工作日内回复</span></div>
       </div>
     </section>
@@ -347,9 +391,9 @@
             <h3>主营产品</h3>
             <p>欢迎提供设备品牌、型号或旧件信息，我们将协助核对产品规格。</p>
             <div class="product-grid">
-              <div class="product-card"><img src="product-gear-pump.webp" alt="HCHC 合肥长源液压齿轮泵" loading="lazy" width="825" height="1100"><span>齿轮泵</span></div>
-              <div class="product-card"><img src="product-valve.webp" alt="液压多路换向阀（多路阀）" loading="lazy" width="825" height="1100"><span>多路阀</span></div>
-              <div class="product-card"><img src="product-motor.webp" alt="摆线液压马达" loading="lazy" width="825" height="1100"><span>摆线马达</span></div>
+              <div class="product-card"><img src="product-gear-pump.webp" alt="HCHC 合肥长源液压齿轮泵" loading="lazy" width="400" height="533"><span>齿轮泵</span></div>
+              <div class="product-card"><img src="product-valve.webp" alt="液压多路换向阀（多路阀）" loading="lazy" width="400" height="533"><span>多路阀</span></div>
+              <div class="product-card"><img src="product-motor.webp" alt="摆线液压马达" loading="lazy" width="400" height="533"><span>摆线马达</span></div>
             </div>
             <div class="product-list"><span>齿轮马达</span><span>液压油缸</span></div>
           </article>
@@ -379,6 +423,30 @@
           <div class="brand-item brand-stack"><img src="brand-dali.webp" alt="镇江大力" width="783" height="582" loading="lazy"><span>镇江大力</span></div>
           <div class="brand-item"><img src="brand-yuanye.webp" alt="合肥源液 HFY 标志" width="600" height="283" loading="lazy"></div>
           <div class="brand-item"><img src="brand-xieli.webp" alt="协力液压 HXLC" width="600" height="290" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <div class="section-heading"><h2>常见问题</h2></div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>如何确认液压泵或阀的型号是否匹配我的设备？</summary>
+            <p>提供设备品牌型号或旧件铭牌照片（排量、额定压力、旋向、安装法兰），我们会在一个工作日内核对并给出可替代型号与报价。</p>
+          </details>
+          <details class="faq-item">
+            <summary>最小起订量是多少？</summary>
+            <p>常规型号 1 台起订；定制产品根据加工工艺与数量确认。</p>
+          </details>
+          <details class="faq-item">
+            <summary>交货期和发货方式是怎样的？</summary>
+            <p>常规型号一般 3–7 个工作日发出，支持快递、空运与海运，也可按您指定的货代安排。</p>
+          </details>
+          <details class="faq-item">
+            <summary>产品可以替代哪些进口品牌？</summary>
+            <p>常用型号可替代丹弗斯、力士乐、林德等品牌，需按排量、压力、安装尺寸逐项核对后再确认。</p>
+          </details>
         </div>
       </div>
     </section>

@@ -126,6 +126,43 @@
             }
           }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I confirm the right model for my equipment?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Send the equipment brand and model, or a photo of the old part nameplate (displacement, rated pressure, rotation and mounting flange). We check it and reply with a matching model and quotation within one working day."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the minimum order quantity?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "One unit for standard models. For custom parts the quantity depends on the machining process."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the lead time and how do you ship?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Standard models are usually dispatched in 3-7 working days by courier, air or sea, and we can also ship through your own forwarder."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which imported brands can your products replace?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Common models from Danfoss, Rexroth and Linde can be replaced after checking displacement, pressure and mounting dimensions item by item."
+            }
+          }
+        ]
       }
     ]
   }
@@ -216,6 +253,13 @@
     .brand-item.brand-stack img { max-width: 124px; max-height: 54px; }
     .brand-item.brand-stack span { font-size: 12.5px; line-height: 1.2; }
     .brand-list.brand-list-text { margin-top: 12px; }
+    .faq-list { max-width: 860px; margin: 0 auto; border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary { position: relative; padding: 15px 30px 15px 0; font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; position: absolute; top: 50%; right: 4px; transform: translateY(-50%); color: var(--red); font-size: 20px; line-height: 1; }
+    .faq-item[open] summary::after { content: "–"; }
+    .faq-item p { margin: 0 0 15px; color: #5f5f5f; font-size: 14px; }
     .quote { background: #fff; }
     .quote-layout { display: grid; grid-template-columns: .8fr 1.2fr; gap: 50px; align-items: start; }
     .quote-intro { padding-top: 8px; }
@@ -332,7 +376,7 @@
           <a class="button whatsapp-button" href="https://wa.me/8618673160716" target="_blank" rel="noopener">Contact on WhatsApp</a>
           <a class="button button-outline" href="#quote">Submit a Quote Request</a>
         </div>
-        <div class="hero-image"><img src="hero-hydraulic.webp" alt="Hydraulic gear pumps, multi-way valves and hydraulic motors" loading="eager" fetchpriority="high" width="2227" height="1310"></div>
+        <div class="hero-image"><img src="hero-hydraulic.webp" alt="Hydraulic gear pumps, multi-way valves and hydraulic motors" loading="eager" fetchpriority="high" width="1200" height="706"></div>
         <div class="quick-points"><span>10+ years of experience</span><span>Technical support</span><span>Reply within one working day</span></div>
       </div>
     </section>
@@ -345,9 +389,9 @@
             <h3>Main Products</h3>
             <p>Send your equipment brand, model or old-part information and we will help check the specifications.</p>
             <div class="product-grid">
-              <div class="product-card"><img src="product-gear-pump.webp" alt="HCHC hydraulic gear pump" loading="lazy" width="825" height="1100"><span>Gear Pumps</span></div>
-              <div class="product-card"><img src="product-valve.webp" alt="WANY hydraulic multi-way directional valve" loading="lazy" width="825" height="1100"><span>Multi-way Valves</span></div>
-              <div class="product-card"><img src="product-motor.webp" alt="Cycloidal hydraulic motor" loading="lazy" width="825" height="1100"><span>Cycloidal Motors</span></div>
+              <div class="product-card"><img src="product-gear-pump.webp" alt="HCHC hydraulic gear pump" loading="lazy" width="400" height="533"><span>Gear Pumps</span></div>
+              <div class="product-card"><img src="product-valve.webp" alt="WANY hydraulic multi-way directional valve" loading="lazy" width="400" height="533"><span>Multi-way Valves</span></div>
+              <div class="product-card"><img src="product-motor.webp" alt="Cycloidal hydraulic motor" loading="lazy" width="400" height="533"><span>Cycloidal Motors</span></div>
             </div>
             <div class="product-list"><span>Gear Motors</span><span>Hydraulic Cylinders</span></div>
           </article>
@@ -377,6 +421,30 @@
           <div class="brand-item brand-stack"><img src="brand-dali.webp" alt="Zhenjiang Dali logo" width="783" height="582" loading="lazy"><span>Zhenjiang Dali</span></div>
           <div class="brand-item"><img src="brand-yuanye.webp" alt="Hefei Yuanye HFY logo" width="600" height="283" loading="lazy"></div>
           <div class="brand-item"><img src="brand-xieli.webp" alt="Xieli Hydraulic HXLC logo" width="600" height="290" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" id="faq">
+      <div class="wrap">
+        <div class="section-heading"><h2>FAQ</h2></div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>How do I confirm the right model for my equipment?</summary>
+            <p>Send the equipment brand and model, or a photo of the old part nameplate (displacement, rated pressure, rotation and mounting flange). We check it and reply with a matching model and quotation within one working day.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the minimum order quantity?</summary>
+            <p>One unit for standard models. For custom parts the quantity depends on the machining process.</p>
+          </details>
+          <details class="faq-item">
+            <summary>What is the lead time and how do you ship?</summary>
+            <p>Standard models are usually dispatched in 3-7 working days by courier, air or sea, and we can also ship through your own forwarder.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which imported brands can your products replace?</summary>
+            <p>Common models from Danfoss, Rexroth and Linde can be replaced after checking displacement, pressure and mounting dimensions item by item.</p>
+          </details>
         </div>
       </div>
     </section>

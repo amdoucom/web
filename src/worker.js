@@ -1,5 +1,11 @@
 import { onRequestPost } from '../functions/api/quote.js';
 
+// 带 .html 的旧路径 301 到无扩展路径，避免与 canonical 地址重复收录
+const LEGACY_PATHS = {
+  '/index.html': '/',
+  '/index-zh.html': '/index-zh'
+};
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -14,6 +20,13 @@ export default {
     // 旧 workers.dev 域名 301 到自定义域名，保留已有收录
     if (url.hostname.endsWith('.workers.dev')) {
       return Response.redirect('https://yakelihyd.com' + url.pathname + url.search, 301);
+    }
+
+    const legacy = LEGACY_PATHS[url.pathname];
+    if (legacy) {
+      const target = new URL(legacy, url);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 301);
     }
 
     if (url.pathname === '/api/quote') {
