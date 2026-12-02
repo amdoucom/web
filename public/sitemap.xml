@@ -1,11 +1,101 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://yakelihyd.com/</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/index-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/"/>
   </url>
   <url>
     <loc>https://yakelihyd.com/index-zh</loc>
     <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/index-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/gear-pump</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/gear-pump"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/gear-pump-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/gear-pump"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/gear-pump-zh</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/gear-pump"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/gear-pump-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/gear-pump"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/multi-way-valve</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/multi-way-valve"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/multi-way-valve-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/multi-way-valve"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/multi-way-valve-zh</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/multi-way-valve"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/multi-way-valve-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/multi-way-valve"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/hydraulic-motor</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/hydraulic-motor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/hydraulic-motor-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/hydraulic-motor"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/hydraulic-motor-zh</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/hydraulic-motor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/hydraulic-motor-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/hydraulic-motor"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/gear-motor</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/gear-motor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/gear-motor-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/gear-motor"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/gear-motor-zh</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/gear-motor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/gear-motor-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/gear-motor"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/cycloidal-motor</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/cycloidal-motor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/cycloidal-motor-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/cycloidal-motor"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/cycloidal-motor-zh</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/cycloidal-motor"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/cycloidal-motor-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/cycloidal-motor"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/hydraulic-cylinder</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/hydraulic-cylinder"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/hydraulic-cylinder-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/hydraulic-cylinder"/>
+  </url>
+  <url>
+    <loc>https://yakelihyd.com/products/hydraulic-cylinder-zh</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://yakelihyd.com/products/hydraulic-cylinder"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://yakelihyd.com/products/hydraulic-cylinder-zh"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/products/hydraulic-cylinder"/>
   </url>
 </urlset>

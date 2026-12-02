@@ -227,7 +227,8 @@
     .product-card img { width: 100%; height: 96px; object-fit: cover; display: block; background: var(--soft); }
     .product-card span { display: block; padding: 8px 6px; color: var(--ink); font-size: 13px; font-weight: 600; text-align: center; border-top: 1px solid var(--line); }
     .product-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-    .product-list span { padding: 8px 13px; color: var(--red-dark); background: #fbf1f1; border: 1px solid #f0dddd; font-size: 14px; }
+    .product-list a { padding: 8px 13px; color: var(--red-dark); background: #fbf1f1; border: 1px solid #f0dddd; font-size: 14px; }
+    .product-list a:hover { color: #fff; background: var(--red); border-color: var(--red); }
     .about-card { background: var(--soft); }
     .about-card strong { color: var(--red); }
     .contact-card { border-top: 3px solid var(--red); }
@@ -391,11 +392,11 @@
             <h3>主营产品</h3>
             <p>欢迎提供设备品牌、型号或旧件信息，我们将协助核对产品规格。</p>
             <div class="product-grid">
-              <div class="product-card"><img src="product-gear-pump.webp" alt="HCHC 合肥长源液压齿轮泵" loading="lazy" width="400" height="533"><span>齿轮泵</span></div>
-              <div class="product-card"><img src="product-valve.webp" alt="液压多路换向阀（多路阀）" loading="lazy" width="400" height="533"><span>多路阀</span></div>
-              <div class="product-card"><img src="product-motor.webp" alt="摆线液压马达" loading="lazy" width="400" height="533"><span>摆线马达</span></div>
+              <a class="product-card" href="products/gear-pump-zh"><img src="product-gear-pump.webp" alt="HCHC 合肥长源液压齿轮泵" loading="lazy" width="400" height="533"><span>齿轮泵</span></a>
+              <a class="product-card" href="products/multi-way-valve-zh"><img src="product-valve.webp" alt="液压多路换向阀（多路阀）" loading="lazy" width="400" height="533"><span>多路阀</span></a>
+              <a class="product-card" href="products/cycloidal-motor-zh"><img src="product-motor.webp" alt="摆线液压马达" loading="lazy" width="400" height="533"><span>摆线马达</span></a>
             </div>
-            <div class="product-list"><span>齿轮马达</span><span>液压油缸</span></div>
+            <div class="product-list"><a href="products/gear-motor-zh">齿轮马达</a><a href="products/hydraulic-cylinder-zh">液压油缸</a></div>
           </article>
           <article class="info-card about-card" id="about">
             <h3>关于我们</h3>

@@ -6,6 +6,10 @@ const LEGACY_PATHS = {
   '/index-zh.html': '/index-zh'
 };
 
+// 产品落地页：带 .html 或结尾斜杠的地址 301 到规范路径，
+// 无扩展路径由静态资源层映射到 public/products/<slug>.html
+const PRODUCT_PATH = /^\/products\/[a-z0-9-]+/;
+
 function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
@@ -25,6 +29,13 @@ export default {
     const legacy = LEGACY_PATHS[url.pathname];
     if (legacy) {
       const target = new URL(legacy, url);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 301);
+    }
+
+    if (PRODUCT_PATH.test(url.pathname) && (url.pathname.endsWith('.html') || url.pathname.endsWith('/'))) {
+      const cleanPath = url.pathname.replace(/\/$/, '').replace(/\.html$/, '');
+      const target = new URL(cleanPath, url);
       target.search = url.search;
       return Response.redirect(target.toString(), 301);
     }
