@@ -44,6 +44,14 @@ export default {
       if (request.method !== 'POST') {
         return json({ ok: false, error: 'method_not_allowed' }, 405);
       }
+      // 每个 IP 每分钟最多 5 次提交，防止刷表单与消耗邮件配额
+      if (env.QUOTE_RATE_LIMITER) {
+        const ip = request.headers.get('cf-connecting-ip') || 'unknown';
+        const result = await env.QUOTE_RATE_LIMITER.limit({ key: ip });
+        if (!result.success) {
+          return json({ ok: false, error: 'too_many_requests' }, 429);
+        }
+      }
       return onRequestPost({ request, env });
     }
 

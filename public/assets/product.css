@@ -110,6 +110,8 @@ footer { padding: 22px 0; color: #ddd; background: #252525; font-size: 13px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 6px 14px; color: #bbb; }
 .footer-links a:hover { color: #fff; }
 
+.product-mobile-bar { display: none; }
+
 @media (max-width: 900px) {
   .product-hero-grid { grid-template-columns: 1fr; gap: 30px; }
   .product-hero-media, .hero-panel { max-width: 420px; margin: 0 auto; }
@@ -119,6 +121,12 @@ footer { padding: 22px 0; color: #ddd; background: #252525; font-size: 13px; }
   .related-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 820px) {
+  body { padding-bottom: calc(58px + env(safe-area-inset-bottom)); }
+  .product-mobile-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; display: flex; padding-bottom: env(safe-area-inset-bottom); background: #fff; border-top: 1px solid var(--line); box-shadow: 0 -4px 14px rgba(30,20,20,.08); }
+  .product-mobile-bar a { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 56px; color: var(--ink); font-size: 14px; font-weight: 600; border-right: 1px solid var(--line); }
+  .product-mobile-bar a:last-child { border-right: 0; }
+  .product-mobile-bar a.bar-wa { color: #1f9d55; }
+  .product-mobile-bar a.bar-quote { color: #fff; background: var(--red); }
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; width: 44px; min-height: 40px; padding: 0; border: 1px solid var(--line); border-radius: 3px; color: var(--red); background: #fff; font-size: 13px; cursor: pointer; }
   .nav-toggle[aria-expanded="true"] { color: #fff; border-color: var(--red); background: var(--red); }
   .nav > .button { display: none; }

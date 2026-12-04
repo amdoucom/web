@@ -4,6 +4,7 @@ const MAX_FIELD_LENGTH = 500;
 const MIN_ELAPSED_MS = 2000;
 const MAX_ATTACHMENTS = 20;
 const MAX_ATTACHMENT_BYTES = 6 * 1024 * 1024;
+const MAX_BODY_BYTES = 12 * 1024 * 1024;
 
 const LIMITS = {
   name: 100,
@@ -24,10 +25,12 @@ function json(data, status = 200) {
   });
 }
 
-// 只接受本站页面发起的提交，降低跨站脚本刷表单的风险
+// 只接受本站页面发起的提交：要求 Sec-Fetch-Site 为同源，或 Origin 与本站一致
 function isSameOrigin(request) {
+  const site = request.headers.get('sec-fetch-site');
+  if (site && site !== 'same-origin' && site !== 'none') return false;
   const origin = request.headers.get('origin');
-  if (!origin) return true;
+  if (!origin) return site === 'same-origin';
   try {
     return new URL(origin).host === new URL(request.url).host;
   } catch (error) {
@@ -35,10 +38,11 @@ function isSameOrigin(request) {
   }
 }
 
+// 去掉控制字符，避免邮件主题或正文被换行注入
 function clean(value, key) {
   if (value === null || value === undefined) return '';
   const limit = LIMITS[key] || MAX_FIELD_LENGTH;
-  return String(value).trim().slice(0, limit);
+  return String(value).replace(/[\u0000-\u001F\u007F]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, limit);
 }
 
 function buildAttachments(raw) {
@@ -80,9 +84,29 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'origin_not_allowed' }, 403);
   }
 
+  const contentType = request.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    return json({ ok: false, error: 'unsupported_media_type' }, 415);
+  }
+
+  const contentLength = Number(request.headers.get('content-length') || 0);
+  if (contentLength > MAX_BODY_BYTES) {
+    return json({ ok: false, error: 'payload_too_large' }, 413);
+  }
+
+  let raw;
+  try {
+    raw = await request.text();
+  } catch (error) {
+    return json({ ok: false, error: 'invalid_body' }, 400);
+  }
+  if (raw.length > MAX_BODY_BYTES) {
+    return json({ ok: false, error: 'payload_too_large' }, 413);
+  }
+
   let payload;
   try {
-    payload = await request.json();
+    payload = JSON.parse(raw);
   } catch (error) {
     return json({ ok: false, error: 'invalid_json' }, 400);
   }
