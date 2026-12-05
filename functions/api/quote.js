@@ -119,13 +119,21 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'rejected' }, 400);
   }
 
+  const modelUnknown = payload.model_unknown === true || payload.model_unknown === '1' || payload.model_unknown === 'on';
+
   const fields = {};
   for (const key of Object.keys(LIMITS)) {
     fields[key] = clean(payload[key], key);
   }
 
-  if (!fields.model || !fields.quantity) {
-    return json({ ok: false, error: 'missing_required_fields' }, 400);
+  if (!fields.model) {
+    if (!modelUnknown) {
+      return json({ ok: false, error: 'missing_required_fields' }, 400);
+    }
+    fields.model = '未确定型号（按工况选型）';
+  }
+  if (!fields.quantity) {
+    fields.quantity = '待确认';
   }
 
   // 手机号/微信、邮箱、WhatsApp 至少填写一项，否则销售无法联系客户

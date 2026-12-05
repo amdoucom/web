@@ -48,6 +48,26 @@
           { "@type": "ListItem", "position": 5, "name": "摆线马达", "url": "https://yakelihyd.com/products/cycloidal-motor-zh" },
           { "@type": "ListItem", "position": 6, "name": "液压油缸", "url": "https://yakelihyd.com/products/hydraulic-cylinder-zh" }
         ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "常规型号的起订量和交期是多少？",
+            "acceptedAnswer": { "@type": "Answer", "text": "常规型号 1 台起订，一般 3–7 个工作日发出，支持快递、空运与海运；定制产品按图纸与数量单独确认。" }
+          },
+          {
+            "@type": "Question",
+            "name": "不知道型号可以报价吗？",
+            "acceptedAnswer": { "@type": "Answer", "text": "可以。提供设备品牌型号、旧件铭牌照片或排量、压力、安装尺寸，我们按参数匹配可替代型号后报价。" }
+          },
+          {
+            "@type": "Question",
+            "name": "产品质保多久？",
+            "acceptedAnswer": { "@type": "Answer", "text": "自交付之日起提供 12 个月质保，产品本身质量问题负责维修或更换；人为损坏、超压或安装不当不在质保范围内。" }
+          }
+        ]
       }
     ]
   }
@@ -130,6 +150,24 @@
     footer { padding: 22px 0; color: #ddd; background: #252525; font-size: 13px; }
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     footer a:hover { color: #fff; }
+    .order-band { padding: 0; background: #fff; border-bottom: 1px solid var(--line); }
+    .order-grid { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .order-item { padding: 20px; border-right: 1px solid var(--line); }
+    .order-item:last-child { border-right: 0; }
+    .order-item span { display: block; color: var(--muted); font-size: 13px; }
+    .order-item strong { display: block; margin-top: 4px; font-size: 16px; }
+    .hub-faq { max-width: 860px; margin: 0 auto; border-top: 1px solid var(--line); }
+    .hub-faq details { border-bottom: 1px solid var(--line); }
+    .hub-faq summary { position: relative; padding: 15px 32px 15px 0; font-size: 15px; font-weight: 600; cursor: pointer; list-style: none; }
+    .hub-faq summary::-webkit-details-marker { display: none; }
+    .hub-faq summary::after { content: "+"; position: absolute; right: 4px; top: 12px; color: var(--red); font-size: 20px; font-weight: 400; }
+    .hub-faq details[open] summary::after { content: "–"; }
+    .hub-faq p { margin: 0 0 15px; color: var(--muted); font-size: 14px; }
+    @media (max-width: 820px) {
+      .order-grid { grid-template-columns: 1fr; }
+      .order-item { border-right: 0; border-bottom: 1px solid var(--line); }
+      .order-item:last-child { border-bottom: 0; }
+    }
     @media (max-width: 900px) {
       .product-grid { grid-template-columns: repeat(2, 1fr); }
       .steps { grid-template-columns: 1fr; }
@@ -180,6 +218,14 @@
         <h1>液压产品中心</h1>
         <p>齿轮泵、多路阀、液压马达、齿轮马达、摆线马达与液压油缸六大品类，代理合肥长源、合肥皖液、镇江大力、协力液压等品牌，支持按设备工况核对型号。</p>
         <div class="quick-points"><span>常用型号 1 台起订</span><span>一个工作日内报价</span><span>可替代丹弗斯、力士乐、林德</span></div>
+      </div>
+    </section>
+
+    <section class="order-band">
+      <div class="wrap order-grid">
+        <div class="order-item"><span>起订量</span><strong>常规型号 1 台起订</strong></div>
+        <div class="order-item"><span>交货期</span><strong>常规型号 3–7 个工作日发出</strong></div>
+        <div class="order-item"><span>质保</span><strong>12 个月质保</strong></div>
       </div>
     </section>
 
@@ -251,6 +297,17 @@
           <li><b>02</b><h3>核对型号</h3><p>我们按参数逐项核对，给出可替代型号与需要确认的差异。</p></li>
           <li><b>03</b><h3>报价交期</h3><p>确认型号后提供一个工作日内的报价、起订量与发货时间。</p></li>
         </ol>
+      </div>
+    </section>
+
+    <section class="soft">
+      <div class="wrap">
+        <div class="section-heading"><h2>常见问题</h2><p>关于起订量、交期与质保的常见疑问。</p></div>
+        <div class="hub-faq">
+          <details><summary>常规型号的起订量和交期是多少？</summary><p>常规型号 1 台起订，一般 3–7 个工作日发出，支持快递、空运与海运；定制产品按图纸与数量单独确认。</p></details>
+          <details><summary>不知道型号可以报价吗？</summary><p>可以。提供设备品牌型号、旧件铭牌照片或排量、压力、安装尺寸，我们按参数匹配可替代型号后报价。</p></details>
+          <details><summary>产品质保多久？</summary><p>自交付之日起提供 12 个月质保，产品本身质量问题负责维修或更换；人为损坏、超压或安装不当不在质保范围内。</p></details>
+        </div>
       </div>
     </section>
 

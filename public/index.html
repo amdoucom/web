@@ -279,6 +279,8 @@
     .group-hint { grid-column: 1 / -1; margin: -4px 0 2px; color: var(--muted); font-size: 12px; line-height: 1.6; }
     label, .field-label { font-size: 13px; font-weight: 600; color: #3a3a3a; }
     .req { margin-left: 2px; color: var(--red); }
+    .model-unknown { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 8px; margin: -2px 0 4px; color: #555; font-size: 13px; line-height: 1.5; cursor: pointer; }
+    .model-unknown input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--red); }
     input, textarea { width: 100%; padding: 12px 13px; border: 1px solid #dcd8d5; border-radius: 4px; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
     input::placeholder, textarea::placeholder { color: #918c88; }
     input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(169,35,43,.09); }
@@ -537,7 +539,8 @@
           </datalist>
           <p class="field-group">Your requirement</p>
           <div class="field"><label for="model">Product model / requirement<span class="req">*</span></label><input id="model" name="model" required enterkeyhint="next" placeholder="e.g. gear pump model or what you need"></div>
-          <div class="field"><label for="quantity">Purchase quantity<span class="req">*</span></label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" enterkeyhint="next" required placeholder="Enter quantity"></div>
+          <label class="model-unknown"><input id="model-unknown" name="model_unknown" type="checkbox" value="1">Not sure about the model — help me select by application</label>
+          <div class="field"><label for="quantity">Purchase quantity (optional)</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" enterkeyhint="next" placeholder="Leave blank if unsure; we will quote the standard MOQ"></div>
           <div class="field full photo-field">
             <div class="photo-head">
               <span class="field-label">Product photos (optional, up to 20)</span>
@@ -711,6 +714,18 @@
         mobileCta.classList.toggle('is-hidden', entries[0].isIntersecting);
       }, { threshold: 0.15 }).observe(quoteSection);
     }
+    var unknownToggle = document.getElementById('model-unknown');
+    var modelInput = document.getElementById('model');
+    if (unknownToggle && modelInput) {
+      unknownToggle.addEventListener('change', function () {
+        if (unknownToggle.checked) {
+          modelInput.value = '';
+          modelInput.required = false;
+        } else {
+          modelInput.required = true;
+        }
+      });
+    }
     document.getElementById('quote-form').addEventListener('submit', async function (event) {
       event.preventDefault();
       const formEl = event.currentTarget;
@@ -723,6 +738,14 @@
       form.forEach(function (value, key) { payload[key] = value; });
       delete payload.photos;
       payload.elapsed_ms = Date.now() - formLoadedAt;
+
+      const unknownBox = document.getElementById('model-unknown');
+      const modelField = document.getElementById('model');
+      if (unknownBox && !unknownBox.checked && !modelField.value.trim()) {
+        status.textContent = 'Please enter a product model, or tick “Not sure about the model”.';
+        modelField.focus();
+        return;
+      }
 
       const emailInput = document.getElementById('customer-email');
       const phoneInput = document.getElementById('customer-phone');

@@ -279,6 +279,8 @@
     .group-hint { grid-column: 1 / -1; margin: -4px 0 2px; color: var(--muted); font-size: 12px; line-height: 1.6; }
     label, .field-label { font-size: 13px; font-weight: 600; color: #3a3a3a; }
     .req { margin-left: 2px; color: var(--red); }
+    .model-unknown { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 8px; margin: -2px 0 4px; color: #555; font-size: 13px; line-height: 1.5; cursor: pointer; }
+    .model-unknown input { width: 16px; height: 16px; margin: 2px 0 0; accent-color: var(--red); }
     input, textarea { width: 100%; padding: 12px 13px; border: 1px solid #dcd8d5; border-radius: 4px; background: #fff; outline: none; transition: border-color .2s, box-shadow .2s; }
     input::placeholder, textarea::placeholder { color: #918c88; }
     input:focus, textarea:focus { border-color: var(--red); box-shadow: 0 0 0 3px rgba(169,35,43,.09); }
@@ -539,7 +541,8 @@
           </datalist>
           <p class="field-group">需求信息</p>
           <div class="field"><label for="model">产品型号 / 需求<span class="req">*</span></label><input id="model" name="model" required enterkeyhint="next" placeholder="例如：齿轮泵型号或所需产品"></div>
-          <div class="field"><label for="quantity">采购数量<span class="req">*</span></label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" enterkeyhint="next" required placeholder="请输入采购数量"></div>
+          <label class="model-unknown"><input id="model-unknown" name="model_unknown" type="checkbox" value="1">不确定型号，按设备工况帮我选型</label>
+          <div class="field"><label for="quantity">采购数量（选填）</label><input id="quantity" name="quantity" type="number" min="1" step="1" inputmode="numeric" enterkeyhint="next" placeholder="可留空，按常规起订量报价"></div>
           <div class="field full photo-field">
             <div class="photo-head">
               <span class="field-label">产品图片（选填，最多 20 张）</span>
@@ -713,6 +716,18 @@
         mobileCta.classList.toggle('is-hidden', entries[0].isIntersecting);
       }, { threshold: 0.15 }).observe(quoteSection);
     }
+    var unknownToggle = document.getElementById('model-unknown');
+    var modelInput = document.getElementById('model');
+    if (unknownToggle && modelInput) {
+      unknownToggle.addEventListener('change', function () {
+        if (unknownToggle.checked) {
+          modelInput.value = '';
+          modelInput.required = false;
+        } else {
+          modelInput.required = true;
+        }
+      });
+    }
     document.getElementById('quote-form').addEventListener('submit', async function (event) {
       event.preventDefault();
       const formEl = event.currentTarget;
@@ -725,6 +740,14 @@
       form.forEach(function (value, key) { payload[key] = value; });
       delete payload.photos;
       payload.elapsed_ms = Date.now() - formLoadedAt;
+
+      const unknownBox = document.getElementById('model-unknown');
+      const modelField = document.getElementById('model');
+      if (unknownBox && !unknownBox.checked && !modelField.value.trim()) {
+        status.textContent = '请填写产品型号，或勾选「不确定型号，按工况选型」。';
+        modelField.focus();
+        return;
+      }
 
       const emailInput = document.getElementById('customer-email');
       const phoneInput = document.getElementById('customer-phone');
