@@ -5,7 +5,11 @@ const LEGACY_PATHS = {
   '/index.html': '/',
   '/index-zh.html': '/index-zh',
   '/privacy.html': '/privacy',
-  '/privacy-en.html': '/privacy-en'
+  '/privacy-en.html': '/privacy-en',
+  '/products.html': '/products',
+  '/products/index.html': '/products',
+  '/products/index': '/products',
+  '/products-zh.html': '/products-zh'
 };
 
 // 产品落地页：带 .html 或结尾斜杠的地址 301 到规范路径，
