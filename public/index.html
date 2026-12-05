@@ -41,6 +41,7 @@
         "telephone": "+86-186-7316-0716",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "Room 9003-63, Building 5, Zone B1E1, Beichen Phoenix Tianjie Yuan, No. 68 Qinglan Road, Xinhe Street, Kaifu District",
           "addressLocality": "Changsha",
           "addressRegion": "Hunan",
           "addressCountry": "CN"
@@ -299,6 +300,8 @@
     .quote-actions { grid-column: 1 / -1; display: flex; margin-top: 4px; }
     .quote-actions .button { flex: 1; min-height: 48px; font-size: 15px; letter-spacing: .02em; }
     #form-message { grid-column: 1 / -1; min-height: 20px; margin: -6px 0 0; color: var(--red-dark); font-size: 13px; text-align: center; }
+    .form-consent { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .form-consent a { color: var(--red); text-decoration: underline; }
     footer { padding: 22px 0; color: #ddd; background: #252525; font-size: 13px; }
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .mobile-contact, .nav-toggle, .mobile-nav-quote { display: none; }
@@ -346,7 +349,7 @@
       .brand-item span { font-size: 12px; }
       .brand-item.brand-text span { font-size: 13px; }
       form { grid-template-columns: 1fr; padding: 19px; }
-      .field.full, .field-group, .quote-actions, #form-message { grid-column: auto; }
+      .field.full, .field-group, .quote-actions, .form-consent, #form-message { grid-column: auto; }
       .quote-actions .button { width: 100%; }
       .file-picker { width: 100%; min-height: 42px; padding: 0 18px; }
       .photo-remove { width: 24px; height: 24px; top: -8px; right: -8px; font-size: 14px; }
@@ -437,6 +440,7 @@
             <div class="contact-line"><b>Sales manager</b><span>Mr. Zhang</span></div>
             <div class="contact-line"><b>Sales phone</b><a class="phone-link" href="tel:+8618673160716">+86 186 7316 0716</a><span class="contact-hint">Tap the number to call on a mobile phone</span></div>
             <div class="contact-line"><b>Sales email</b><a href="mailto:sales@yakelihyd.com">sales@yakelihyd.com</a></div>
+            <div class="contact-line"><b>Registered address</b><span>Room 9003-63, Bldg 5, Zone B1E1, Beichen Phoenix Tianjie Yuan, 68 Qinglan Rd, Kaifu District, Changsha</span></div>
             <div class="contact-line"><b>Working hours</b><span>Monday–Friday, 8:00–17:00 (GMT+8)</span></div>
             <div class="contact-actions"><a class="button" href="tel:+8618673160716">Call Sales</a><a class="button whatsapp-button" href="https://wa.me/8618673160716" target="_blank" rel="noopener">WhatsApp Now</a><a class="button button-outline" href="mailto:sales@yakelihyd.com">Email Sales</a></div>
           </article>
@@ -546,6 +550,7 @@
           <div class="field full"><label for="note">Notes (optional)</label><textarea id="note" name="note" placeholder="Operating conditions, brand preference or other requirements"></textarea></div>
           <div class="hp-field" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <noscript><p class="group-hint">JavaScript is disabled, so this form cannot be sent automatically. Please email <a href="mailto:sales@yakelihyd.com">sales@yakelihyd.com</a> or message WhatsApp <a href="https://wa.me/8618673160716">+86 186 7316 0716</a>.</p></noscript>
+          <p class="form-consent">By submitting, you agree that we may process your information as described in our <a href="/privacy-en" target="_blank" rel="noopener">Privacy Policy</a>.</p>
           <div class="quote-actions"><button class="button" type="submit">Send Quote Request</button></div>
           <p id="form-message" role="status" aria-live="polite"></p>
         </form>
@@ -553,7 +558,7 @@
     </section>
   </main>
 
-  <footer><div class="wrap"><span>© <span id="year"></span> Changsha Yake Li Hydraulic Equipment Co., Ltd.</span><span>Hydraulic products and selection support</span></div></footer>
+  <footer><div class="wrap"><span>© <span id="year"></span> Changsha Yake Li Hydraulic Equipment Co., Ltd.</span><span>Hydraulic products and selection support · <a href="/privacy-en">Privacy Policy</a></span></div></footer>
   <a class="button mobile-contact" href="tel:+8618673160716">Call Sales</a>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();

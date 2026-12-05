@@ -41,6 +41,7 @@
         "telephone": "+86-186-7316-0716",
         "address": {
           "@type": "PostalAddress",
+          "streetAddress": "开福区新河街道晴岚路68号北辰凤凰天阶苑B1E1区5栋9003房-63",
           "addressLocality": "长沙市",
           "addressRegion": "湖南省",
           "addressCountry": "CN"
@@ -299,6 +300,8 @@
     .quote-actions { grid-column: 1 / -1; display: flex; margin-top: 4px; }
     .quote-actions .button { flex: 1; min-height: 48px; font-size: 15px; letter-spacing: .02em; }
     #form-message { grid-column: 1 / -1; min-height: 20px; margin: -6px 0 0; color: var(--red-dark); font-size: 13px; text-align: center; }
+    .form-consent { grid-column: 1 / -1; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .form-consent a { color: var(--red); text-decoration: underline; }
     footer { padding: 22px 0; color: #ddd; background: #252525; font-size: 13px; }
     footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
     .mobile-contact { display: none; }
@@ -348,7 +351,7 @@
       .brand-item span { font-size: 12px; }
       .brand-item.brand-text span { font-size: 13px; }
       form { grid-template-columns: 1fr; padding: 19px; }
-      .field.full, .field-group, .quote-actions, #form-message { grid-column: auto; }
+      .field.full, .field-group, .quote-actions, .form-consent, #form-message { grid-column: auto; }
       .quote-actions .button { width: 100%; }
       .file-picker { width: 100%; min-height: 42px; padding: 0 18px; }
       .photo-remove { width: 24px; height: 24px; top: -8px; right: -8px; font-size: 14px; }
@@ -439,6 +442,7 @@
             <div class="contact-line"><b>销售经理</b><span>张经理</span></div>
             <div class="contact-line"><b>销售电话</b><a class="phone-link" href="tel:18673160716">186 7316 0716</a><span class="contact-hint">手机端点击号码即可拨打</span></div>
             <div class="contact-line"><b>销售邮箱</b><a href="mailto:sales@yakelihyd.com">sales@yakelihyd.com</a></div>
+            <div class="contact-line"><b>注册地址</b><span>长沙市开福区晴岚路68号北辰凤凰天阶苑B1E1区5栋9003房-63</span></div>
             <div class="contact-line"><b>工作时间</b><span>周一至周五，8:00–17:00</span></div>
             <div class="contact-actions"><a class="button" href="tel:18673160716">拨打电话</a><a class="button whatsapp-button" href="https://wa.me/8618673160716" target="_blank" rel="noopener">WhatsApp 即时联系</a><a class="button button-outline" href="mailto:sales@yakelihyd.com">发送邮件</a></div>
           </article>
@@ -548,6 +552,7 @@
           <div class="field full"><label for="note">备注（选填）</label><textarea id="note" name="note" placeholder="设备工况、品牌偏好或其他要求"></textarea></div>
           <div class="hp-field" aria-hidden="true"><label for="website">网站</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
           <noscript><p class="group-hint">当前浏览器禁用了 JavaScript，表单无法自动发送。请直接发邮件至 <a href="mailto:sales@yakelihyd.com">sales@yakelihyd.com</a> 或 WhatsApp <a href="https://wa.me/8618673160716">+86 186 7316 0716</a>。</p></noscript>
+          <p class="form-consent">提交即表示您同意我们按照 <a href="/privacy" target="_blank" rel="noopener">《隐私政策》</a> 处理您的信息。</p>
           <div class="quote-actions"><button class="button" type="submit">提交报价需求</button></div>
           <p id="form-message" role="status" aria-live="polite"></p>
         </form>
@@ -555,7 +560,7 @@
     </section>
   </main>
 
-  <footer><div class="wrap"><span>© <span id="year"></span> 长沙亚克力液压设备有限公司</span><span>液压产品与选型服务</span></div></footer>
+  <footer><div class="wrap"><span>© <span id="year"></span> 长沙亚克力液压设备有限公司</span><span>液压产品与选型服务 · <a href="/privacy">隐私政策</a></span></div></footer>
   <a class="button mobile-contact" href="tel:18673160716">直接拨打销售</a>
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();

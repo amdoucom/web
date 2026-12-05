@@ -3,7 +3,9 @@ import { onRequestPost } from '../functions/api/quote.js';
 // 带 .html 的旧路径 301 到无扩展路径，避免与 canonical 地址重复收录
 const LEGACY_PATHS = {
   '/index.html': '/',
-  '/index-zh.html': '/index-zh'
+  '/index-zh.html': '/index-zh',
+  '/privacy.html': '/privacy',
+  '/privacy-en.html': '/privacy-en'
 };
 
 // 产品落地页：带 .html 或结尾斜杠的地址 301 到规范路径，
