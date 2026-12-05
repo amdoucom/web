@@ -34,6 +34,13 @@ export default {
       return Response.redirect('https://yakelihyd.com' + url.pathname + url.search, 301);
     }
 
+    // 统一去掉尾斜杠，避免同一页面出现两个可访问地址
+    if (url.pathname.length > 1 && url.pathname.endsWith('/')) {
+      const target = new URL(url.pathname.replace(/\/+$/, ''), url);
+      target.search = url.search;
+      return Response.redirect(target.toString(), 301);
+    }
+
     const legacy = LEGACY_PATHS[url.pathname];
     if (legacy) {
       const target = new URL(legacy, url);
