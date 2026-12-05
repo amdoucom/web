@@ -1,0 +1,74 @@
+/* 2026-12 UI 修正：头部响应式、焦点可见性、占位文字与页脚点击区域 */
+
+/* 901–1180px：压缩头部，避免导航文字和按钮换行 */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .nav { gap: 16px; }
+  .brand { max-width: 300px; font-size: 14px; line-height: 1.35; }
+  .brand-mark { width: 34px; height: 34px; flex-basis: 34px; font-size: 15px; }
+  nav { gap: 13px; font-size: 13px; }
+  nav a, .nav > .button, .mobile-nav-quote { white-space: nowrap; }
+  .nav > .button { min-height: 42px; padding: 0 14px; font-size: 13px; }
+}
+
+/* ≤900px：提前切换为汉堡菜单，覆盖 821–900px 的拥挤区间 */
+@media (max-width: 900px) {
+  .nav { min-height: 64px; gap: 14px; }
+  .brand { max-width: 280px; font-size: 14px; line-height: 1.35; }
+  .brand-mark { width: 33px; height: 33px; flex-basis: 33px; }
+  .nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    min-height: 40px;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    color: var(--red);
+    background: #fff;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .nav-toggle[aria-expanded="true"] { color: #fff; border-color: var(--red); background: var(--red); }
+  .nav > .button { display: none; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 15px;
+    border: 1px solid var(--line);
+    border-top: 0;
+    background: #fff;
+    box-shadow: 0 8px 20px rgba(30, 20, 20, .08);
+  }
+  nav.open { display: flex; }
+  nav a { padding: 9px 0; border-bottom: 1px solid var(--line); white-space: normal; }
+  nav a:last-child { border-bottom: 0; }
+  .mobile-nav-quote { display: block; color: var(--red); font-weight: 700; }
+}
+
+@media (max-width: 600px) {
+  .brand { max-width: 235px; font-size: 14px; }
+}
+
+/* 键盘焦点可见 */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* 占位文字加深，提升可读性 */
+input::placeholder,
+textarea::placeholder { color: #6f6a66; }
+
+/* 页脚链接扩大点击区域 */
+footer a { display: inline-block; padding: 4px 0; }
