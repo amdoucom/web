@@ -58,6 +58,10 @@
 
 nav a[aria-current="page"] { color: var(--red); }
 
+.section-link { color: var(--red); font-weight: 600; white-space: nowrap; }
+.section-link:hover { color: var(--red-dark); }
+.section-link-line { margin: 14px 0 0; font-size: 14px; }
+
 /* 移动端表格滑动提示 */
 .table-hint { display: none; margin: 10px 0 8px; color: var(--muted); font-size: 12px; }
 .table-scroll { -webkit-overflow-scrolling: touch; }
