@@ -12,60 +12,28 @@
   <link rel="alternate" hreflang="en" href="https://yakelihyd.com/privacy-en">
   <link rel="alternate" hreflang="x-default" href="https://yakelihyd.com/privacy">
   <meta name="robots" content="index,follow">
-  <style>
-    :root {
-      --red: #a9232b;
-      --ink: #252525;
-      --muted: #707070;
-      --line: #e9e6e3;
-      --soft: #f8f7f6;
-      --width: 860px;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      color: var(--ink);
-      background: #fff;
-      font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
-      line-height: 1.85;
-    }
-    a { color: var(--red); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    .wrap { width: min(var(--width), calc(100% - 40px)); margin: 0 auto; }
-    header { padding: 18px 0; border-bottom: 1px solid var(--line); background: var(--soft); }
-    header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 15px; font-weight: 700; }
-    .brand:hover { text-decoration: none; }
-    .brand-mark { width: 32px; height: 32px; display: grid; place-items: center; flex: 0 0 32px; border-radius: 50%; color: #fff; background: var(--red); font-size: 16px; }
-    .back { flex: 0 0 auto; font-size: 14px; }
-    main { padding: 52px 0 64px; }
-    .eyebrow { margin: 0 0 8px; color: var(--red); font-size: 13px; font-weight: 700; letter-spacing: .16em; }
-    h1 { margin: 0 0 8px; font-size: clamp(28px, 5vw, 38px); line-height: 1.3; }
-    .updated { margin: 0 0 28px; color: var(--muted); font-size: 14px; }
-    h2 { margin: 32px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); font-size: 19px; }
-    p { margin: 0 0 14px; }
-    ul { margin: 0 0 16px; padding-left: 22px; }
-    li { margin-bottom: 6px; }
-    .contact { padding: 18px 20px; background: var(--soft); border: 1px solid var(--line); font-size: 14px; }
-    footer { padding: 22px 0; color: #ddd; background: #252525; font-size: 13px; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-    footer a { color: #ddd; }
-    @media (max-width: 600px) {
-      header .wrap { flex-direction: column; align-items: flex-start; gap: 8px; }
-      main { padding: 36px 0 48px; }
-    }
-  </style>
+    <link rel="stylesheet" href="/assets/legal.css?v=20261205">
   <link rel="stylesheet" href="/assets/ui-fixes.css?v=20261205">
 </head>
 <body>
+    <div class="welcome"><div class="wrap">欢迎访问长沙亚克力液压设备有限公司官网</div></div>
   <header>
-    <div class="wrap">
+    <div class="wrap nav">
       <a class="brand" href="/index-zh"><span class="brand-mark">液</span><span>长沙亚克力液压设备有限公司</span></a>
-      <a class="back" href="/index-zh">返回首页</a>
+      <nav id="site-nav" aria-label="主导航">
+        <a href="/index-zh">首页</a>
+        <a href="/products-zh">产品中心</a>
+        <a href="/about-zh">关于我们</a>
+        <a href="/index-zh#contact">联系我们</a>
+        <a class="language-link" href="/privacy-en" lang="en">EN</a>
+        <a class="mobile-nav-quote" href="/index-zh#quote">获取报价</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <a class="button" href="/index-zh#quote">获取报价</a>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap legal-main">
     <p class="eyebrow">法律信息</p>
     <h1>隐私政策</h1>
     <p class="updated">最后更新：2026 年 12 月 5 日</p>
@@ -119,13 +87,28 @@
     </div>
   </main>
 
-  <footer>
-    <div class="wrap">
+    <footer>
+    <div class="wrap footer-inner">
       <span>© <span id="year"></span> 长沙亚克力液压设备有限公司</span>
-      <span><a href="/privacy-en">English Privacy Policy</a> · <a href="/index-zh">返回首页</a></span>
+      <span class="footer-links">
+        <a href="/products-zh">产品中心</a>
+        <a href="/about-zh">关于我们</a>
+        <a href="/privacy-en">English</a>
+      </span>
     </div>
   </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+    <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        nav.classList.toggle('open', !open);
+      });
+    }
+  </script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92189e7a9b284ad38053d6dd40015e06"}'></script>
   <!-- End Cloudflare Web Analytics -->

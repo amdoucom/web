@@ -7,43 +7,64 @@
   <meta name="theme-color" content="#a9232b">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <title>页面未找到 404 | 长沙亚克力液压设备有限公司</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 20px;
-      color: #252525;
-      background: #fff;
-      font-family: "Microsoft YaHei", "PingFang SC", Arial, sans-serif;
-      line-height: 1.7;
-      text-align: center;
-    }
-    .box { max-width: 560px; }
-    .code { margin: 0; color: #a9232b; font-size: 64px; font-weight: 700; line-height: 1; letter-spacing: .04em; }
-    h1 { margin: 16px 0 8px; font-size: 22px; }
-    p { margin: 0 0 6px; color: #707070; font-size: 14px; }
-    .en { color: #9a9a9a; font-size: 13px; }
-    .actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border: 1px solid #a9232b; border-radius: 3px; color: #fff; background: #a9232b; font-size: 14px; font-weight: 600; text-decoration: none; }
-    .btn.ghost { color: #a9232b; background: #fff; }
-  </style>
+  <link rel="stylesheet" href="/assets/legal.css?v=20261205">
   <link rel="stylesheet" href="/assets/ui-fixes.css?v=20261205">
 </head>
 <body>
-  <div class="box">
-    <p class="code">404</p>
-    <h1>页面未找到</h1>
-    <p>您访问的页面不存在或已被移动，请返回首页查看产品与合作品牌。</p>
-    <p class="en">The page you are looking for does not exist or has been moved.</p>
-    <div class="actions">
-      <a class="btn" href="/index-zh">返回中文首页</a>
-      <a class="btn ghost" href="/">English Home</a>
+  <div class="welcome"><div class="wrap">欢迎访问长沙亚克力液压设备有限公司官网</div></div>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="/index-zh"><span class="brand-mark">液</span><span>长沙亚克力液压设备有限公司</span></a>
+      <nav id="site-nav" aria-label="主导航">
+        <a href="/index-zh">首页</a>
+        <a href="/products-zh">产品中心</a>
+        <a href="/about-zh">关于我们</a>
+        <a href="/index-zh#contact">联系我们</a>
+        <a class="language-link" href="/" lang="en">EN</a>
+        <a class="mobile-nav-quote" href="/index-zh#quote">获取报价</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">菜单</button>
+      <a class="button" href="/index-zh#quote">获取报价</a>
     </div>
-  </div>
+  </header>
+
+  <main class="legal-main">
+    <div class="error-page">
+      <p class="error-code">404</p>
+      <h1>页面未找到</h1>
+      <p>您访问的页面不存在或已被移动，请返回首页查看产品与合作品牌。</p>
+      <p class="en">The page you are looking for does not exist or has been moved.</p>
+      <div class="error-actions">
+        <a class="button" href="/index-zh">返回中文首页</a>
+        <a class="button button-outline" href="/products-zh">浏览产品</a>
+        <a class="button button-outline" href="/" lang="en">English Home</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year"></span> 长沙亚克力液压设备有限公司</span>
+      <span class="footer-links">
+        <a href="/products-zh">产品中心</a>
+        <a href="/about-zh">关于我们</a>
+        <a href="/privacy">隐私政策</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const toggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('site-nav');
+    if (toggle && nav) {
+      toggle.addEventListener('click', () => {
+        const open = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!open));
+        nav.classList.toggle('open', !open);
+      });
+    }
+  </script>
   <!-- Cloudflare Web Analytics -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "92189e7a9b284ad38053d6dd40015e06"}'></script>
   <!-- End Cloudflare Web Analytics -->
