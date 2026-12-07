@@ -499,7 +499,7 @@
           <p>请填写产品需求、数量和参考图片，销售可据此确认型号与报价。</p>
           <div class="reply-note">带 * 为必填；手机号 / 微信、邮箱、WhatsApp 至少填写一项。提交后需求会直接发送到销售邮箱 sales@yakelihyd.com，无需配置本地邮件应用。可上传最多 20 张产品图片，系统会自动压缩后随邮件发送。若自动发送暂时不可用，会改为打开已填好的邮件草稿供您手动发送。</div>
         </div>
-        <form id="quote-form">
+        <form id="quote-form" novalidate>
           <p class="field-group">联系人信息</p>
           <p class="group-hint">以下手机号 / 微信、邮箱、WhatsApp 填一项即可，方便我们联系您。</p>
           <div class="field"><label for="name">姓名（选填）</label><input id="name" name="name" autocomplete="name" enterkeyhint="next" placeholder="怎么称呼您"></div>
@@ -763,6 +763,13 @@
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         status.textContent = '邮箱格式似乎不正确，请检查后再提交。';
         emailInput.focus();
+        return;
+      }
+      const quantityInput = document.getElementById('quantity');
+      const quantity = (payload.quantity || '').toString().trim();
+      if (quantity && (!/^\d+$/.test(quantity) || Number(quantity) < 1)) {
+        status.textContent = '采购数量需填写 1 或以上的整数。';
+        quantityInput.focus();
         return;
       }
 

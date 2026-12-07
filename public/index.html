@@ -497,7 +497,7 @@
           <p>Share your product requirement, quantity and reference photos so sales can confirm the model and price.</p>
           <div class="reply-note">Fields marked * are required; please provide at least one of phone/WeChat, email or WhatsApp. Submitting sends your request straight to our sales inbox at sales@yakelihyd.com, no email app required. You can attach up to 20 product photos, which are compressed automatically before sending. If automatic sending is unavailable, a prepared email draft opens instead.</div>
         </div>
-        <form id="quote-form">
+        <form id="quote-form" novalidate>
           <p class="field-group">Contact details</p>
           <p class="group-hint">Fill any one of the phone/WeChat, email or WhatsApp fields below.</p>
           <div class="field"><label for="name">Your name (optional)</label><input id="name" name="name" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="How should we address you"></div>
@@ -761,6 +761,13 @@
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         status.textContent = 'That email address looks incorrect. Please check and try again.';
         emailInput.focus();
+        return;
+      }
+      const quantityInput = document.getElementById('quantity');
+      const quantity = (payload.quantity || '').toString().trim();
+      if (quantity && (!/^\d+$/.test(quantity) || Number(quantity) < 1)) {
+        status.textContent = 'Purchase quantity must be a whole number of 1 or more.';
+        quantityInput.focus();
         return;
       }
 
